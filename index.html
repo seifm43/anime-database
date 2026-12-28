@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anime Database</title>
-<meta name="claude:search" content="Base de données de 35 combattants d'anime (One Piece, Naruto, Bleach, Dragon Ball, Demon Slayer, Jujutsu Kaisen) classés par rang, façon écran de sélection d'un jeu de combat. On ouvre une fiche avec une aura 3D, on change de transformation et on compare deux personnages. Les statistiques sont des estimations.">
+<meta name="claude:search" content="Base de données de 101 combattants de 15 animes (One Piece, Naruto, Dragon Ball, Bleach et d'autres) classés par rang, façon écran de sélection d'un jeu de combat. On ouvre une fiche avec une aura 3D, on change de transformation et on compare deux personnages. Les statistiques sont des estimations.">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=Reggae+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07060f;--panel:#12101f;--line:#2a2640;--txt:#f3f1ff;--mut:#a29ec0;--titre:'Bebas Neue',Impact,sans-serif;--kanji:'Reggae One',serif}
@@ -27,12 +27,14 @@ h1{margin:6px 0;font:400 clamp(3rem,16vw,7rem)/.9 var(--titre);letter-spacing:.0
 h1 span{background:linear-gradient(90deg,#ffd43b,#ff5d6c,#b388ff,#ffd43b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flux 7s linear infinite}
 @keyframes flux{to{background-position:-300% 0}}
 .sub{margin:8px 0 0;color:var(--mut)}
+#compte{display:inline-block;margin:6px 0 0;padding:3px 14px;border:1px solid #ffd43b;border-radius:99px;color:#ffd43b;font-weight:700}
 </style>
 <canvas id="fond" aria-hidden="true"></canvas>
 <main>
 <header>
 <p class="sur">Le registre des combattants</p>
 <h1>ANIME<br><span>DATABASE</span></h1>
+<p id="compte"></p>
 <p class="sub">Touche une carte pour voir ses stats et ses transformations.</p>
 </header>
 <style>
@@ -60,7 +62,8 @@ h1 span{background:linear-gradient(90deg,#ffd43b,#ff5d6c,#b388ff,#ffd43b);backgr
 .carte:focus-visible{outline-offset:-4px}
 @keyframes entre{from{opacity:0;translate:0 20px}}
 .carte::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 17px,rgba(255,255,255,.05) 17px 18px)}
-.carte::after{content:"";position:absolute;top:-20%;bottom:-20%;width:35%;left:-60%;rotate:18deg;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:reflet 5s infinite;animation-delay:var(--d)}
+.carte{content-visibility:auto}
+.carte.top::after{content:"";position:absolute;top:-20%;bottom:-20%;width:35%;left:-60%;rotate:18deg;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:reflet 5s infinite;animation-delay:var(--d)}
 @keyframes reflet{0%,70%{left:-60%}100%{left:140%}}
 .carte .kj{position:absolute;inset:0 0 22% 0;display:grid;place-items:center;font:5.2rem var(--kanji);color:rgba(255,255,255,.92);text-shadow:0 0 18px var(--c),0 0 42px var(--c)}
 .carte .rg{position:absolute;top:6px;left:12px;font:400 2.1rem var(--titre);color:var(--r);text-shadow:0 2px 0 #000}
@@ -139,13 +142,13 @@ h1 span{background:linear-gradient(90deg,#ffd43b,#ff5d6c,#b388ff,#ffd43b);backgr
 </div>
 </div>
 <script>
-const U={"One Piece":["#ff5d6c","海"],"Naruto":["#ff9a1f","忍"],"Bleach":["#6fb7ff","魂"],"Dragon Ball":["#ffd43b","気"],"Demon Slayer":["#3ee0a6","鬼"],"Jujutsu Kaisen":["#b388ff","呪"]};
+const U={"One Piece":["#ff5d6c","海"],"Naruto":["#ff9a1f","忍"],"Bleach":["#6fb7ff","魂"],"Dragon Ball":["#ffd43b","気"],"Demon Slayer":["#3ee0a6","鬼"],"Jujutsu Kaisen":["#b388ff","呪"],"My Hero Academia":["#4ade80","英"],"Hunter x Hunter":["#a3e635","狩"],"L'Attaque des Titans":["#d9a066","巨"],"Fairy Tail":["#ff7a9a","竜"],"Black Clover":["#5eead4","魔"],"One Punch Man":["#ff8a65","拳"],"JoJo's Bizarre Adventure":["#f0abfc","星"],"Solo Leveling":["#818cf8","影"],"Chainsaw Man":["#ff4d4d","刃"]};
 const STATS=["Force","Vitesse","Défense","Énergie","Technique","Intelligence"];
 const RANGS=[["Z",95,"DIVIN","#ffe27a"],["S",85,"LÉGENDAIRE","#ff6ad5"],["A",70,"ÉLITE","#9d8cff"],["B",50,"CONFIRMÉ","#4fd1ff"],["C",0,"HUMAIN ENTRAÎNÉ","#7ee08a"]];
 // nom, anime, pouvoirs, époque, stats de la forme la plus forte, formes "nom:couleur:écart de puissance"
 const P=[
 ["Monkey D. Luffy","One Piece","Fruit du Gomu Gomu (Nika) et les trois Haki","arc Egghead",[89,87,91,85,84,64],"Base:#ff5d6c:-24;Gear Second:#ff9aa8:-18;Gear 4:#d63a7e:-10;Gear 5:#ffffff:0"],
-["Roronoa Zoro","One Piece","Style à trois sabres et Haki des rois","après Wano",[80,76,80,76,89,60],"Trois sabres:#4caf50:-10;Ashura:#8b6ce6:-5;Roi de l'Enfer:#1fd18a:0"],
+["Roronoa Zoro","One Piece","Style à trois sabres et Haki des rois","après Wano",[97,95,96,96,99,60],"Trois sabres:#4caf50:-10;Ashura:#8b6ce6:-5;Roi de l'Enfer:#1fd18a:0"],
 ["Sanji","One Piece","Coups de pied enflammés et Haki de l'observation","après Wano",[74,84,78,70,83,78],"Jambe Noire:#f2c14e:-12;Diable Jambe:#ff5a1f:-7;Ifrit Jambe:#3aa8ff:0"],
 ["Nami","One Piece","Clima-Tact : maîtrise de la météo","après Wano",[20,32,22,48,70,89],"Clima-Tact:#7fd3ff:-8;Avec Zeus:#ffe45c:0"],
 ["Trafalgar Law","One Piece","Fruit de l'Ope Ope : salle d'opération et échanges de positions","après Wano",[70,74,68,76,93,93],"Room:#5ad1ff:-7;Fruit éveillé:#c77dff:0"],
@@ -178,7 +181,73 @@ const P=[
 ["Nika","One Piece","Dieu du Soleil des légendes : corps élastique et liberté totale","la légende",[96,96,98,95,90,70],"Dieu du Soleil:#ffffff:0"],
 ["Zeno","Dragon Ball","Roi de tout : efface des univers entiers","Dragon Ball Super",[100,100,100,100,40,30],"Effacement:#ff8cf0:0"],
 ["Whis","Dragon Ball","Ange et maître de Beerus, retour dans le temps","Dragon Ball Super",[99,100,99,99,100,95],"Ange:#bfe6ff:0"],
-["Beerus","Dragon Ball","Dieu de la Destruction et son pouvoir Hakai","Dragon Ball Super",[98,97,97,99,96,80],"Hakai:#9b4dff:0"]
+["Beerus","Dragon Ball","Dieu de la Destruction et son pouvoir Hakai","Dragon Ball Super",[98,97,97,99,96,80],"Hakai:#9b4dff:0"],
+["Vegetto", "Dragon Ball", "Fusion de Goku et Vegeta par les boucles Potala", "Dragon Ball Super", [99, 99, 99, 100, 99, 80], "Super Saiyan:#ffd93d:-3;Super Saiyan Blue:#2fc8ff:0"],
+["Gogeta", "Dragon Ball", "Fusion de Goku et Vegeta par la danse", "film Broly", [99, 100, 98, 100, 99, 78], "Super Saiyan:#ffd93d:-3;Super Saiyan Blue:#2fc8ff:0"],
+["Jiren", "Dragon Ball", "Puissance pure, pilier de la Troupe de la Fierté", "Tournoi du Pouvoir", [99, 98, 99, 98, 92, 80], "Retenu:#ff8a80:-3;Pleine puissance:#ff2d2d:0"],
+["Broly", "Dragon Ball", "Saiyan légendaire dont la puissance ne cesse de monter", "film Broly", [100, 95, 99, 99, 55, 40], "Base:#9fd4ff:-6;Super Saiyan:#ffd93d:-3;Super Saiyan légendaire:#6dff5a:0"],
+["Gohan", "Dragon Ball", "Potentiel caché libéré", "film Super Hero", [98, 97, 97, 98, 88, 85], "Super Saiyan 2:#ffd93d:-8;Ultime:#9fd4ff:-4;Beast:#ff3b5c:0"],
+["Freezer", "Dragon Ball", "Tyran de l'univers", "manga Super", [97, 96, 95, 97, 90, 88], "Forme finale:#d58cff:-8;Golden:#ffd93d:-3;Black:#b14cff:0"],
+["Piccolo", "Dragon Ball", "Stratège Namek et Makankosappo", "film Super Hero", [94, 92, 95, 93, 92, 93], "Base:#4fd67a:-9;Orange:#ff9a1f:0"],
+["Trunks du futur", "Dragon Ball", "Épée et techniques Saiyan", "Dragon Ball Super", [90, 91, 87, 89, 90, 84], "Super Saiyan:#ffd93d:-6;Super Saiyan Rage:#4aa3ff:0"],
+["Cell", "Dragon Ball", "Créé avec les cellules des plus grands guerriers", "saga Cell", [86, 85, 88, 86, 92, 90], "Imparfait:#6ee06e:-16;Semi-parfait:#a8e06e:-9;Parfait:#ffe45c:0"],
+["Majin Boo", "Dragon Ball", "Régénération et magie", "saga Boo", [89, 86, 95, 93, 70, 40], "Gros Boo:#ff9acb:-8;Super Boo:#ff5fa8:-3;Kid Boo:#ff2d7a:0"],
+["C-18", "Dragon Ball", "Cyborg à l'énergie illimitée", "Dragon Ball Super", [80, 80, 82, 90, 80, 80], "Cyborg:#6fb7ff:0"],
+["Krilin", "Dragon Ball", "Kienzan, le disque destructeur", "Dragon Ball Super", [66, 70, 60, 64, 85, 78], "Kamehameha:#4fd1ff:-5;Kienzan:#ffe45c:0"],
+["Rocks D. Xebec", "One Piece", "Capitaine de l'équipage Rocks", "God Valley", [97, 93, 96, 95, 90, 72], "Haki des rois:#b0121f:0"],
+["Big Mom", "One Piece", "Fruit de l'âme et force monstrueuse", "Onigashima", [93, 78, 96, 91, 76, 55], "Armes de l'âme:#ff7ac0:0"],
+["Barbe Noire", "One Piece", "Deux fruits : Ténèbres et Tremblement", "empereur", [90, 78, 92, 95, 84, 86], "Ténèbres:#6a2bb8:-6;Deux fruits:#b06bff:0"],
+["Akainu", "One Piece", "Magma, amiral en chef de la Marine", "après l'ellipse", [90, 83, 89, 93, 86, 80], "Magma:#ff4a1f:0"],
+["Kizaru", "One Piece", "Vitesse de la lumière", "arc Egghead", [84, 97, 80, 90, 87, 75], "Lumière:#ffe45c:0"],
+["Aokiji", "One Piece", "Maîtrise de la glace", "époque actuelle", [85, 85, 86, 90, 88, 82], "Glace:#8fe0ff:0"],
+["Silvers Rayleigh", "One Piece", "Second de Roger, maître du Haki", "à son apogée", [86, 87, 84, 86, 96, 93], "Haki:#c9d4ff:0"],
+["Yoriichi Tsugikuni", "Demon Slayer", "Inventeur du Souffle du Soleil", "à son apogée", [76, 90, 70, 68, 100, 80], "Souffle du soleil:#ff5a1f:0"],
+["Muzan Kibutsuji", "Demon Slayer", "Premier démon, régénération extrême", "combat final", [70, 74, 88, 72, 70, 82], "Forme de combat:#c0143c:0"],
+["Kyojuro Rengoku", "Demon Slayer", "Souffle de la flamme", "Train de l'Infini", [52, 58, 46, 50, 86, 72], "Souffle de la flamme:#ff8c1a:0"],
+["Yuta Okkotsu", "Jujutsu Kaisen", "Rika et copie de sorts", "combat à Shinjuku", [72, 78, 72, 92, 94, 80], "Sabre:#cfe9ff:-8;Rika:#ff8fc0:0"],
+["Yuji Itadori", "Jujutsu Kaisen", "Poings et Éclair noir", "combat à Shinjuku", [70, 70, 72, 66, 86, 66], "Poing divergent:#4aa3ff:-10;Éclair noir:#ff2d4d:0"],
+["Izuku Midoriya", "My Hero Academia", "One For All et les alters hérités", "guerre finale", [80, 82, 72, 86, 80, 85], "Full Cowling:#4ade80:-14;One For All 100 %:#aaff66:0"],
+["All Might", "My Hero Academia", "One For All, le symbole de la paix", "à son apogée", [84, 82, 82, 80, 82, 70], "United States of Smash:#ffd43b:0"],
+["Katsuki Bakugo", "My Hero Academia", "Explosion", "guerre finale", [74, 82, 68, 80, 92, 82], "Explosion:#ff8c1a:0"],
+["Shoto Todoroki", "My Hero Academia", "Moitié glace, moitié feu", "guerre finale", [68, 66, 66, 84, 84, 80], "Glace:#8fe0ff:-7;Glace et feu:#ff5a5a:0"],
+["Tomura Shigaraki", "My Hero Academia", "Désintégration et All For One", "guerre finale", [80, 78, 84, 88, 78, 74], "Désintégration:#b0344a:0"],
+["Meruem", "Hunter x Hunter", "Roi des Fourmis-Chimères, il absorbe le Nen", "fin de l'arc", [90, 86, 93, 92, 88, 98], "Roi:#9ae66e:0"],
+["Isaac Netero", "Hunter x Hunter", "Bodhisattva aux cent bras", "contre Meruem", [76, 90, 68, 84, 99, 90], "Bodhisattva:#ffd86b:0"],
+["Gon Freecss", "Hunter x Hunter", "Jajanken et serment de Nen", "arc Fourmis-Chimères", [86, 85, 76, 88, 60, 55], "Base:#9ae66e:-30;Jajanken:#ffd43b:-24;Forme adulte:#ff9a1f:0"],
+["Killua Zoldyck", "Hunter x Hunter", "Électricité et techniques d'assassin", "arc Fourmis-Chimères", [64, 88, 60, 68, 91, 88], "Base:#c9d4ff:-12;Kanmuru:#5ad1ff:0"],
+["Hisoka", "Hunter x Hunter", "Bungee Gum, à la fois gomme et caoutchouc", "Tour Céleste", [72, 80, 70, 72, 96, 94], "Bungee Gum:#ff5fa8:0"],
+["Eren Yeager", "L'Attaque des Titans", "Titan Assaillant puis Originel", "Grand Terrassement", [86, 40, 88, 90, 60, 70], "Titan Assaillant:#d9a066:-18;Titan Originel:#ff6b3d:0"],
+["Mikasa Ackerman", "L'Attaque des Titans", "Équipement tridimensionnel et lames", "saison finale", [42, 62, 36, 40, 88, 75], "Ackerman:#ff6b8a:0"],
+["Livaï Ackerman", "L'Attaque des Titans", "Soldat le plus fort de l'humanité", "saison 3", [48, 70, 40, 44, 97, 85], "Ackerman:#7fd3a0:0"],
+["Reiner Braun", "L'Attaque des Titans", "Titan Cuirassé", "saison finale", [70, 38, 80, 62, 68, 65], "Titan Cuirassé:#e0b060:0"],
+["Armin Arlert", "L'Attaque des Titans", "Titan Colossal et stratégie", "saison finale", [82, 20, 74, 84, 50, 96], "Titan Colossal:#ff5a3d:0"],
+["Natsu Dragnir", "Fairy Tail", "Chasseur de Dragon de feu", "arc final", [80, 76, 78, 84, 72, 50], "Feu:#ff7a1f:-9;Roi Dragon de feu:#ff2d1f:0"],
+["Erza Scarlett", "Fairy Tail", "Rééquipement d'armures et d'épées", "arc final", [74, 76, 76, 74, 90, 80], "Armure:#ff5a5a:0"],
+["Grey Fullbuster", "Fairy Tail", "Magie de glace et Chasseur de Démons", "arc final", [68, 68, 68, 74, 84, 76], "Glace:#8fe0ff:-7;Chasseur de Démons:#4a5cff:0"],
+["Lucy Heartfilia", "Fairy Tail", "Esprits des constellations", "arc final", [32, 45, 40, 66, 72, 78], "Clés stellaires:#ffd86b:0"],
+["Gildarts Clive", "Fairy Tail", "Magie du Crash", "arc final", [86, 74, 85, 86, 82, 68], "Crash:#ffae00:0"],
+["Acnologia", "Fairy Tail", "Roi des Dragons, il dévore la magie", "arc final", [93, 88, 95, 95, 70, 60], "Dragon:#6a4cff:0"],
+["Asta", "Black Clover", "Épées anti-magie et union avec son démon", "arc final", [84, 86, 80, 60, 82, 55], "Anti-magie:#8a8f9e:-10;Union démoniaque:#ff2d4d:0"],
+["Yuno", "Black Clover", "Magie du vent et des étoiles", "arc final", [72, 86, 68, 86, 88, 80], "Vent:#7dd3c0:-8;Étoiles:#ffe45c:0"],
+["Yami Sukehiro", "Black Clover", "Magie des ténèbres et Ki", "arc final", [82, 80, 78, 78, 92, 70], "Ténèbres:#7b5cd6:0"],
+["Noelle Silva", "Black Clover", "Magie de l'eau, armure de Valkyrie", "arc final", [66, 70, 64, 80, 78, 72], "Valkyrie:#5ad1ff:0"],
+["Lucius Zogratis", "Black Clover", "Magie du temps et des âmes", "arc final", [86, 90, 88, 94, 92, 95], "Temps:#e8e2ff:0"],
+["Saitama", "One Punch Man", "Un seul coup de poing suffit", "webcomic et manga", [100, 100, 100, 95, 40, 55], "Coup normal:#ffd43b:-5;Coup sérieux:#ff3b1f:0"],
+["Garou", "One Punch Man", "Arts martiaux et éveil cosmique", "manga", [96, 96, 95, 96, 99, 85], "Humain:#ff6b5e:-24;Monstre:#b0121f:-10;Cosmique:#7b5cd6:0"],
+["Boros", "One Punch Man", "Conquérant spatial à la régénération folle", "saga Boros", [94, 93, 93, 95, 70, 60], "Scellé:#4aa3ff:-10;Libéré:#ff7ac0:0"],
+["Tatsumaki", "One Punch Man", "Psychokinésie surpuissante", "manga", [84, 80, 72, 93, 90, 70], "Psychokinésie:#3ee06a:0"],
+["Genos", "One Punch Man", "Cyborg aux canons incinérateurs", "manga", [74, 78, 66, 80, 76, 78], "Incinération:#ff8c1a:0"],
+["Jotaro Kujo", "JoJo's Bizarre Adventure", "Stand Star Platinum, arrêt du temps", "Stardust Crusaders", [72, 95, 55, 65, 96, 92], "Star Platinum:#b388ff:0"],
+["DIO", "JoJo's Bizarre Adventure", "Stand The World et pouvoirs de vampire", "Stardust Crusaders", [76, 90, 74, 70, 90, 88], "The World:#ffd93d:0"],
+["Giorno Giovanna", "JoJo's Bizarre Adventure", "Gold Experience, qui donne la vie", "Golden Wind", [70, 80, 70, 96, 92, 88], "Gold Experience:#ffd93d:-20;Requiem:#fff0a0:0"],
+["Josuke Higashikata", "JoJo's Bizarre Adventure", "Crazy Diamond, qui répare et frappe", "Diamond is Unbreakable", [70, 86, 56, 58, 88, 76], "Crazy Diamond:#ff8fc0:0"],
+["Sung Jin-Woo", "Solo Leveling", "Monarque des Ombres et son armée", "fin de l'histoire", [93, 95, 90, 96, 95, 90], "Chasseur de rang E:#9ca3af:-60;Chasseur de rang S:#4aa3ff:-18;Monarque des Ombres:#8b3cff:0"],
+["Thomas Andre", "Solo Leveling", "Chasseur de rang national, Goliath", "arc des Monarques", [84, 72, 88, 80, 70, 60], "Renforcement:#ffae00:0"],
+["Cha Hae-In", "Solo Leveling", "Épéiste de rang S", "arc de Jeju", [62, 72, 56, 60, 86, 70], "Danse de l'épée:#ffd86b:0"],
+["Makima", "Chainsaw Man", "Démon de la Domination", "première partie", [70, 72, 94, 92, 95, 96], "Domination:#e0246a:0"],
+["Denji", "Chainsaw Man", "Démon Tronçonneuse", "première partie", [64, 60, 80, 66, 45, 35], "Tronçonneuse:#ff8c1a:0"],
+["Power", "Chainsaw Man", "Démon du sang", "première partie", [52, 55, 50, 60, 48, 30], "Sang:#ff2d4d:0"],
+["Aki Hayakawa", "Chainsaw Man", "Pactes avec le Renard et le Futur", "première partie", [46, 55, 40, 55, 72, 74], "Renard:#ffae00:0"]
 ].map(([n,s,p,ep,v,f])=>({n,s,p,ep,v,f:f.split(";").map(x=>{const[nom,col,e]=x.split(":");return{nom,col,e:+e}})}));
 const $=id=>document.getElementById(id);
 const calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -191,13 +260,13 @@ const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
 let serie="",ordre=[];
 const opt=(el,val,txt)=>el.add(new Option(txt,val));
 opt($("tri"),"","Par rang");STATS.forEach((s,i)=>opt($("tri"),i,s));opt($("tri"),"n","De A à Z");
-P.forEach((p,i)=>{opt($("a"),i,p.n);opt($("b"),i,p.n)});
+for(const id of["a","b"])for(const s in U){const g=document.createElement("optgroup");g.label=s;P.forEach((p,i)=>{if(p.s===s)g.append(new Option(p.n,i))});$(id).append(g)}
 function chips(){
   $("chips").innerHTML=[["",["#f3f1ff","全"]],...Object.entries(U)].map(([s,[c,k]])=>`<button data-s="${s}" style="--c:${c}" aria-pressed="${s===serie}"><i>${k}</i>${s||"Tous"}</button>`).join("");
 }
 function carte(p,n,k){
   const [c,kj]=U[p.s],r=rang(p.pw),stat=k!==""&&k!=="n";
-  return `<button class="carte" data-i="${P.indexOf(p)}" style="--c:${c};--r:${r[3]};--d:${Math.min(n,12)*40}ms"><span class="rg">${r[0]}</span><span class="num">${stat?p.v[k]:p.pw}<small>${stat?STATS[k].toUpperCase().slice(0,5):"PUISS."}</small></span><span class="kj" aria-hidden="true">${kj}</span><span class="bas"><b>${p.n}</b><small>${p.f.at(-1).nom}</small></span></button>`;
+  return `<button class="carte${p.pw>=95?" top":""}" data-i="${P.indexOf(p)}" style="--c:${c};--r:${r[3]};--d:${Math.min(n,12)*40}ms"><span class="rg">${r[0]}</span><span class="num">${stat?p.v[k]:p.pw}<small>${stat?STATS[k].toUpperCase().slice(0,5):"PUISS."}</small></span><span class="kj" aria-hidden="true">${kj}</span><span class="bas"><b>${p.n}</b><small>${p.f.at(-1).nom}</small></span></button>`;
 }
 function grille(){
   const q=norm($("q").value),k=$("tri").value;
@@ -349,6 +418,7 @@ function start(d){
   serie=d&&U[d.serie]?d.serie:"";
   $("q").oninput=grille;$("tri").onchange=grille;$("a").onchange=duel;$("b").onchange=duel;
   $("chips").onclick=e=>{const b=e.target.closest("button");if(b){serie=b.dataset.s;chips();grille()}};
+  $("compte").textContent=P.length+" combattants · "+Object.keys(U).length+" animes";
   chips();grille();duel();fond();
 }
 const hot=window.claude?.hot;

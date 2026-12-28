@@ -24,7 +24,7 @@ h1{margin:0;font-size:2rem}h1 span{color:var(--acc)}
 .bar>*{flex:1 1 150px}
 </style>
 <h1>Anime <span>Database</span></h1>
-<p class="sub">Personnages, pouvoirs et stats. Les notes sur 100 sont des estimations de fan, pas des chiffres officiels. Attention aux spoilers.</p>
+<p class="sub">Personnages, pouvoirs et stats. Les notes sur 100 sont des estimations de fan sur une échelle commune à tous les animes, pour la version indiquée sur chaque fiche. Attention aux spoilers.</p>
 <div class="bar">
 <input id="q" type="search" placeholder="Nom ou pouvoir…" aria-label="Rechercher">
 <select id="serie" aria-label="Anime"><option value="">Tous les animes</option></select>
@@ -53,33 +53,33 @@ h1{margin:0;font-size:2rem}h1 span{color:var(--acc)}
 </main>
 <script>
 const SERIES={"One Piece":"#ff6b5e","Naruto":"#ff9f2e","Bleach":"#8fb4ff","Dragon Ball":"#ffd93d","Demon Slayer":"#4fd6a8","Jujutsu Kaisen":"#b98cff"};
-const STATS=["Force","Vitesse","Défense","Technique","Intelligence"];
+const STATS=["Force","Vitesse","Défense","Énergie","Technique","Intelligence"];
 const P=[
-["Monkey D. Luffy","One Piece","Fruit du Gomu Gomu (Nika), Gear 5, trois types de Haki",95,91,94,88,68],
-["Roronoa Zoro","One Piece","Style à trois sabres, Haki des rois",92,86,90,91,65],
-["Sanji","One Piece","Jambe Noire, Ifrit Jambe, Haki de l'observation",87,93,86,88,82],
-["Nami","One Piece","Clima-Tact, maîtrise de la météo, Zeus",42,55,40,80,91],
-["Trafalgar Law","One Piece","Fruit de l'Ope Ope : salle d'opération, échanges de positions",85,85,78,95,93],
-["Shanks","One Piece","Haki des rois exceptionnel, maîtrise du sabre",97,95,93,97,90],
-["Naruto Uzumaki","Naruto","Rasengan, multiclonage, chakra de Kyûbi, mode Sage",96,94,93,89,70],
-["Sasuke Uchiha","Naruto","Sharingan, Rinnegan, Chidori, Susanoo",93,94,88,96,89],
-["Sakura Haruno","Naruto","Ninjutsu médical, force décuplée par le chakra",86,70,80,88,87],
-["Kakashi Hatake","Naruto","Sharingan, Raikiri, mille techniques copiées",78,86,72,95,95],
-["Itachi Uchiha","Naruto","Tsukuyomi, Amaterasu, Susanoo",82,89,80,98,98],
-["Madara Uchiha","Naruto","Rinnegan, Susanoo parfait, météores",98,92,96,99,94],
-["Ichigo Kurosaki","Bleach","Zangetsu, Getsuga Tenshô, Bankai, forme Hollow",95,95,88,82,66],
-["Rukia Kuchiki","Bleach","Sode no Shirayuki, pouvoirs de glace, Bankai",75,82,68,87,80],
-["Byakuya Kuchiki","Bleach","Senbonzakura : des milliers de lames en pétales",84,91,79,94,86],
-["Sôsuke Aizen","Bleach","Kyôka Suigetsu : hypnose totale, fusion avec le Hôgyoku",96,93,98,99,100],
-["Kisuke Urahara","Bleach","Benihime, inventions, Kidô",83,86,78,97,99],
-["Kenpachi Zaraki","Bleach","Force brute, énergie spirituelle immense, Nozarashi",98,84,94,62,48],
-["Son Goku","Dragon Ball","Kamehameha, Super Saiyan, Ultra Instinct",100,99,97,95,65],
-["Vegeta","Dragon Ball","Final Flash, Super Saiyan, Ultra Ego",99,97,96,92,82],
-["Tanjirô Kamado","Demon Slayer","Souffle de l'eau, Danse du dieu du feu",74,78,70,86,72],
-["Zenitsu Agatsuma","Demon Slayer","Souffle de la foudre, attaques éclair en dormant",62,92,50,80,55],
-["Satoru Gojô","Jujutsu Kaisen","Infini, Six Yeux, Extension du territoire",97,98,99,99,93],
-["Ryomen Sukuna","Jujutsu Kaisen","Découpe et Démantèlement, Sanctuaire démoniaque",99,96,95,100,95]
-].map(([n,s,p,...v])=>({n,s,p,v,t:Math.round(v.reduce((x,y)=>x+y)/5)}));
+["Monkey D. Luffy","One Piece","Fruit du Gomu Gomu (Nika), Gear 5, trois types de Haki","Gear 5, arc Egghead",79,80,83,78,82,62],
+["Roronoa Zoro","One Piece","Style à trois sabres, Haki des rois","après Wano",75,72,74,70,85,58],
+["Sanji","One Piece","Jambe Noire, Ifrit Jambe, Haki de l'observation","après Wano",68,79,73,62,80,77],
+["Nami","One Piece","Clima-Tact, maîtrise de la météo, Zeus","après Wano",18,30,20,45,68,88],
+["Trafalgar Law","One Piece","Fruit de l'Ope Ope : salle d'opération, échanges de positions","Fruit éveillé, Wano",69,71,65,72,90,92],
+["Shanks","One Piece","Haki des rois exceptionnel, maîtrise du sabre","Empereur",82,81,77,83,93,87],
+["Naruto Uzumaki","Naruto","Rasengan, multiclonage, chakra de Kyûbi, mode Sage","fin de la 4e guerre ninja",88,87,86,95,86,65],
+["Sasuke Uchiha","Naruto","Sharingan, Rinnegan, Chidori, Susanoo","Rinnegan, fin de la guerre",86,88,81,91,94,89],
+["Sakura Haruno","Naruto","Ninjutsu médical, force décuplée par le chakra","fin de la guerre",64,46,55,58,81,86],
+["Kakashi Hatake","Naruto","Sharingan, Raikiri, mille techniques copiées","Hokage, avant la guerre",48,66,45,49,92,94],
+["Itachi Uchiha","Naruto","Tsukuyomi, Amaterasu, Susanoo","vivant, avant sa mort",55,73,58,61,96,97],
+["Madara Uchiha","Naruto","Rinnegan, Susanoo parfait, météores","hôte de Jûbi",90,86,92,96,97,91],
+["Ichigo Kurosaki","Bleach","Zangetsu, Getsuga Tenshô, Bankai, forme Hollow","arc final (TYBW)",89,90,83,94,75,60],
+["Rukia Kuchiki","Bleach","Sode no Shirayuki, pouvoirs de glace, Bankai","Bankai, arc final",62,72,52,70,82,76],
+["Byakuya Kuchiki","Bleach","Senbonzakura : des milliers de lames en pétales","arc final",70,80,64,73,90,83],
+["Sôsuke Aizen","Bleach","Kyôka Suigetsu : hypnose totale, fusion avec le Hôgyoku","fusionné au Hôgyoku",88,87,96,95,98,99],
+["Kisuke Urahara","Bleach","Benihime, inventions, Kidô","arc final",68,76,63,75,95,99],
+["Kenpachi Zaraki","Bleach","Force brute, énergie spirituelle immense, Nozarashi","Bankai, arc final",91,78,86,88,55,40],
+["Son Goku","Dragon Ball","Kamehameha, Super Saiyan, Ultra Instinct","Ultra Instinct, Dragon Ball Super",99,100,97,100,99,63],
+["Vegeta","Dragon Ball","Final Flash, Super Saiyan, Ultra Ego","Ultra Ego, Dragon Ball Super",100,96,98,99,94,82],
+["Tanjirô Kamado","Demon Slayer","Souffle de l'eau, Danse du dieu du feu","combat final, humain",35,40,30,32,78,68],
+["Zenitsu Agatsuma","Demon Slayer","Souffle de la foudre, attaques éclair en dormant","combat final",27,52,22,25,72,48],
+["Satoru Gojô","Jujutsu Kaisen","Infini, Six Yeux, Extension du territoire","combat à Shinjuku",80,86,90,89,99,92],
+["Ryomen Sukuna","Jujutsu Kaisen","Découpe et Démantèlement, Sanctuaire démoniaque","pleine puissance",84,83,85,93,100,96]
+].map(([n,s,p,ver,...v])=>({n,s,p,ver,v,t:Math.round(v.reduce((x,y)=>x+y)/v.length)}));
 const $=id=>document.getElementById(id);
 const opt=(el,val,txt)=>el.add(new Option(txt,val));
 Object.keys(SERIES).forEach(s=>opt($("serie"),s,s));
@@ -90,7 +90,7 @@ function grille(){
   const q=norm($("q").value),s=$("serie").value,k=$("tri").value;
   const L=P.filter(p=>(!s||p.s===s)&&norm(p.n+" "+p.p).includes(q))
     .sort((x,y)=>k==="n"?x.n.localeCompare(y.n):k===""?y.t-x.t:y.v[k]-x.v[k]);
-  $("grid").innerHTML=L.map(p=>`<article class="card" style="--c:${SERIES[p.s]}"><div class="top"><div class="av">${p.n.split(" ").map(w=>w[0]).join("").slice(0,2)}</div><div><h3>${p.n}</h3><small>${p.s} · moyenne ${p.t}</small></div></div><p class="pw">${p.p}</p>${STATS.map((n,i)=>`<div class="st"><span>${n}</span><span class="tr"><i style="width:${p.v[i]}%"></i></span><span>${p.v[i]}</span></div>`).join("")}</article>`).join("")||"<p>Aucun personnage trouvé.</p>";
+  $("grid").innerHTML=L.map(p=>`<article class="card" style="--c:${SERIES[p.s]}"><div class="top"><div class="av">${p.n.split(" ").map(w=>w[0]).join("").slice(0,2)}</div><div><h3>${p.n}</h3><small>${p.s} · moyenne ${p.t}</small></div></div><p class="pw">${p.p}<br><small>Version : ${p.ver}</small></p>${STATS.map((n,i)=>`<div class="st"><span>${n}</span><span class="tr"><i style="width:${p.v[i]}%"></i></span><span>${p.v[i]}</span></div>`).join("")}</article>`).join("")||"<p>Aucun personnage trouvé.</p>";
 }
 function duel(){
   const x=P[$("a").value],y=P[$("b").value];

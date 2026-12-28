@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime Database</title>
+<meta name="claude:search" content="Base de données de personnages d'anime (One Piece, Naruto, Bleach et d'autres) avec leurs pouvoirs et des statistiques estimées. On peut chercher, filtrer, trier et comparer deux personnages.">
+<style>
+:root{--bg:#0f1020;--card:#1a1c33;--line:#2e3157;--txt:#eef0ff;--mut:#9ca0c9;--acc:#ffb02e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:20px 16px 48px}
+input,select{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;min-width:0}
+h2{font-size:1.2rem;margin:32px 0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+h1{margin:0;font-size:2rem}h1 span{color:var(--acc)}
+.sub{color:var(--mut);margin:4px 0 16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.bar>*{flex:1 1 150px}
+</style>
+<h1>Anime <span>Database</span></h1>
+<p class="sub">Personnages, pouvoirs et stats. Les notes sur 100 sont des estimations de fan, pas des chiffres officiels. Attention aux spoilers.</p>
+<div class="bar">
+<input id="q" type="search" placeholder="Nom ou pouvoir…" aria-label="Rechercher">
+<select id="serie" aria-label="Anime"><option value="">Tous les animes</option></select>
+<select id="tri" aria-label="Trier"></select>
+</div>
+<style>
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:14px}
+.top{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:50%;background:var(--c);color:#10101c;font-weight:800;display:grid;place-items:center;flex:none}
+.card h3{margin:0;font-size:1.05rem}.card small{color:var(--mut)}
+.pw{margin:10px 0;font-size:.9rem}
+.st{display:grid;grid-template-columns:90px 1fr 28px;gap:8px;align-items:center;font-size:.8rem;color:var(--mut)}
+.tr{height:7px;background:var(--line);border-radius:4px}.tr i{display:block;height:100%;border-radius:4px;background:var(--c)}
+</style>
+<div id="grid"></div>
+<style>
+.duel{display:flex;gap:8px;flex-wrap:wrap}.duel select{flex:1 1 200px}
+#res{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.row{display:grid;grid-template-columns:1fr 100px 1fr;text-align:center;padding:4px 0}
+.row b{color:var(--acc)}
+</style>
+<h2>Comparateur</h2>
+<div class="duel"><select id="a" aria-label="Premier personnage"></select><select id="b" aria-label="Second personnage"></select></div>
+<div id="res"></div>
+</main>
+<script>
+const SERIES={"One Piece":"#ff6b5e","Naruto":"#ff9f2e","Bleach":"#8fb4ff","Dragon Ball":"#ffd93d","Demon Slayer":"#4fd6a8","Jujutsu Kaisen":"#b98cff"};
+const STATS=["Force","Vitesse","Défense","Technique","Intelligence"];
+const P=[
+["Monkey D. Luffy","One Piece","Fruit du Gomu Gomu (Nika), Gear 5, trois types de Haki",95,91,94,88,68],
+["Roronoa Zoro","One Piece","Style à trois sabres, Haki des rois",92,86,90,91,65],
+["Sanji","One Piece","Jambe Noire, Ifrit Jambe, Haki de l'observation",87,93,86,88,82],
+["Nami","One Piece","Clima-Tact, maîtrise de la météo, Zeus",42,55,40,80,91],
+["Trafalgar Law","One Piece","Fruit de l'Ope Ope : salle d'opération, échanges de positions",85,85,78,95,93],
+["Shanks","One Piece","Haki des rois exceptionnel, maîtrise du sabre",97,95,93,97,90],
+["Naruto Uzumaki","Naruto","Rasengan, multiclonage, chakra de Kyûbi, mode Sage",96,94,93,89,70],
+["Sasuke Uchiha","Naruto","Sharingan, Rinnegan, Chidori, Susanoo",93,94,88,96,89],
+["Sakura Haruno","Naruto","Ninjutsu médical, force décuplée par le chakra",86,70,80,88,87],
+["Kakashi Hatake","Naruto","Sharingan, Raikiri, mille techniques copiées",78,86,72,95,95],
+["Itachi Uchiha","Naruto","Tsukuyomi, Amaterasu, Susanoo",82,89,80,98,98],
+["Madara Uchiha","Naruto","Rinnegan, Susanoo parfait, météores",98,92,96,99,94],
+["Ichigo Kurosaki","Bleach","Zangetsu, Getsuga Tenshô, Bankai, forme Hollow",95,95,88,82,66],
+["Rukia Kuchiki","Bleach","Sode no Shirayuki, pouvoirs de glace, Bankai",75,82,68,87,80],
+["Byakuya Kuchiki","Bleach","Senbonzakura : des milliers de lames en pétales",84,91,79,94,86],
+["Sôsuke Aizen","Bleach","Kyôka Suigetsu : hypnose totale, fusion avec le Hôgyoku",96,93,98,99,100],
+["Kisuke Urahara","Bleach","Benihime, inventions, Kidô",83,86,78,97,99],
+["Kenpachi Zaraki","Bleach","Force brute, énergie spirituelle immense, Nozarashi",98,84,94,62,48],
+["Son Goku","Dragon Ball","Kamehameha, Super Saiyan, Ultra Instinct",100,99,97,95,65],
+["Vegeta","Dragon Ball","Final Flash, Super Saiyan, Ultra Ego",99,97,96,92,82],
+["Tanjirô Kamado","Demon Slayer","Souffle de l'eau, Danse du dieu du feu",74,78,70,86,72],
+["Zenitsu Agatsuma","Demon Slayer","Souffle de la foudre, attaques éclair en dormant",62,92,50,80,55],
+["Satoru Gojô","Jujutsu Kaisen","Infini, Six Yeux, Extension du territoire",97,98,99,99,93],
+["Ryomen Sukuna","Jujutsu Kaisen","Découpe et Démantèlement, Sanctuaire démoniaque",99,96,95,100,95]
+].map(([n,s,p,...v])=>({n,s,p,v,t:Math.round(v.reduce((x,y)=>x+y)/5)}));
+const $=id=>document.getElementById(id);
+const opt=(el,val,txt)=>el.add(new Option(txt,val));
+Object.keys(SERIES).forEach(s=>opt($("serie"),s,s));
+opt($("tri"),"","Tri : moyenne");STATS.forEach((s,i)=>opt($("tri"),i,"Tri : "+s));opt($("tri"),"n","Tri : nom");
+P.forEach((p,i)=>{opt($("a"),i,p.n);opt($("b"),i,p.n)});
+const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+function grille(){
+  const q=norm($("q").value),s=$("serie").value,k=$("tri").value;
+  const L=P.filter(p=>(!s||p.s===s)&&norm(p.n+" "+p.p).includes(q))
+    .sort((x,y)=>k==="n"?x.n.localeCompare(y.n):k===""?y.t-x.t:y.v[k]-x.v[k]);
+  $("grid").innerHTML=L.map(p=>`<article class="card" style="--c:${SERIES[p.s]}"><div class="top"><div class="av">${p.n.split(" ").map(w=>w[0]).join("").slice(0,2)}</div><div><h3>${p.n}</h3><small>${p.s} · moyenne ${p.t}</small></div></div><p class="pw">${p.p}</p>${STATS.map((n,i)=>`<div class="st"><span>${n}</span><span class="tr"><i style="width:${p.v[i]}%"></i></span><span>${p.v[i]}</span></div>`).join("")}</article>`).join("")||"<p>Aucun personnage trouvé.</p>";
+}
+function duel(){
+  const x=P[$("a").value],y=P[$("b").value];
+  const row=(n,a,b)=>`<div class="row"><span>${a>b?"<b>"+a+"</b>":a}</span><small>${n}</small><span>${b>a?"<b>"+b+"</b>":b}</span></div>`;
+  $("res").innerHTML=`<div class="row"><strong>${x.n}</strong><small>contre</small><strong>${y.n}</strong></div>`+STATS.map((n,i)=>row(n,x.v[i],y.v[i])).join("")+row("Moyenne",x.t,y.t);
+}
+const ids=["q","serie","tri","a","b"];
+function start(d){
+  $("a").value=0;$("b").value=6;
+  ids.forEach(i=>{if(d&&d[i]!==undefined)$(i).value=d[i];$(i).addEventListener("input",()=>{grille();duel()})});
+  grille();duel();
+}
+const hot=window.claude?.hot;
+hot?.snapshot(()=>Object.fromEntries(ids.map(i=>[i,$(i).value])));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+</script>
+</body>
+</html>

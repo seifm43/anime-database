@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anime Database</title>
 <meta name="claude:search" content="Base de données de 131 combattants de 15 animes (One Piece, Naruto, Dragon Ball, Bleach et d'autres), mise en scène comme un jeu de combat. Un menu à trois traits mène aux pages Personnages, Arène et Infos. On fait tourner un carrousel 3D, on ouvre des cartes brillantes classées par rang, on déclenche des transformations et on lance des duels animés. Les statistiques sont des estimations.">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&family=Reggae+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--titre:Anton,Impact,'Arial Narrow',sans-serif;--kanji:'Reggae One',serif}
+:root{--titre:Anton,Impact,'Arial Narrow',sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:#05040a}
 body{margin:0;color:#f5f3ff;font:600 16px/1.4 Rajdhani,system-ui,sans-serif;overflow-x:hidden;--th:#ff2d6f}
@@ -23,7 +23,7 @@ button{cursor:pointer}
 <style>
 #intro{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#05040a;overflow:hidden;animation:sortie .45s 1.7s forwards}
 #intro::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(#fff2 0 .6deg,transparent .6deg 6deg);mask:radial-gradient(circle,transparent 12%,#000 45%);animation:tourne 6s linear infinite}
-#intro i{font:normal 11rem/1 var(--kanji);text-shadow:0 0 30px #ff2d6f,0 0 70px #ff2d6f;animation:impact .5s cubic-bezier(.2,1.4,.4,1) both}
+#intro i{font:normal 11rem/1 var(--titre);text-shadow:0 0 30px #ff2d6f,0 0 70px #ff2d6f;animation:impact .5s cubic-bezier(.2,1.4,.4,1) both}
 #intro b{font:400 clamp(3rem,17vw,6rem)/1 var(--titre);font-style:italic;letter-spacing:.04em;text-shadow:5px 5px 0 #ff2d6f;animation:glisse .4s .4s both}
 #intro b+b{animation-name:glisse2;animation-delay:.6s;text-shadow:-5px 5px 0 #2f8bff}
 @keyframes tourne{to{rotate:360deg}}
@@ -38,7 +38,7 @@ button{cursor:pointer}
 #volet.on{animation:volet .6s ease-in-out}
 @keyframes volet{to{translate:110% 0}}
 </style>
-<div id="intro" aria-hidden="true"><i>魂</i><b>ANIME</b><b>DATABASE</b></div>
+<div id="intro" aria-hidden="true"><i>★</i><b>ANIME</b><b>DATABASE</b></div>
 <div id="decor" aria-hidden="true"></div>
 <canvas id="fond" aria-hidden="true"></canvas>
 <div id="volet" aria-hidden="true"></div>
@@ -59,7 +59,7 @@ h1 span:first-child::after{content:attr(data-t);position:absolute;inset:0;color:
 .indice{margin:0 0 10px;font-size:.82rem;color:#a7a2c8;letter-spacing:.12em;text-transform:uppercase}
 .bande{margin:6px -20px 14px;rotate:-2deg;background:#fff;color:#0b0914;overflow:hidden;white-space:nowrap;border-block:4px solid var(--th)}
 #defile{display:inline-block;font:400 1.15rem/2.1 var(--titre);letter-spacing:.12em;animation:defile 45s linear infinite}
-#defile i{font:normal 1rem var(--kanji);color:var(--th);margin:0 14px}
+#defile i{font-style:normal;color:var(--th);margin:0 14px}
 @keyframes defile{to{translate:-50% 0}}
 </style>
 <style>
@@ -75,7 +75,8 @@ h1 span:first-child::after{content:attr(data-t);position:absolute;inset:0;color:
 #x{width:40px;height:40px;background:none;border:1px solid #ffffff33;border-radius:6px}
 #menu h3{margin:20px 0 6px;font:700 .75rem Rajdhani,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#a7a2c8}
 #menu .item{display:flex;align-items:center;gap:12px;width:100%;padding:10px;text-align:left;background:none;border:0;border-left:4px solid transparent;font-weight:700;font-size:1.05rem}
-#menu .item i{width:24px;text-align:center;font:normal 1.25rem var(--kanji);color:var(--c,var(--th))}
+#menu .item i{width:30px;flex:none;text-align:center;font-style:normal;font-size:1.15rem;color:var(--c,var(--th))}
+#menu .item .port{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid var(--c);font-size:.5rem}
 #menu .item small{margin-left:auto;color:#a7a2c8}
 #menu .item[aria-current=true]{background:#ffffff14;border-left-color:var(--c,var(--th))}
 #tri,#bruit{width:100%;padding:10px 12px;background:#151226;border:1px solid #ffffff2a;border-radius:4px;text-align:left}
@@ -88,16 +89,16 @@ h1 span:first-child::after{content:attr(data-t);position:absolute;inset:0;color:
 <div class="tete"><span>MENU</span><button id="x" aria-label="Fermer le menu">✕</button></div>
 <h3>Pages</h3>
 <div id="pages">
-<button class="item" data-vue="accueil"><i>家</i>Accueil</button>
-<button class="item" data-vue="persos"><i>人</i>Personnages</button>
-<button class="item" data-vue="tierlist"><i>段</i>Tier list</button>
-<button class="item" data-vue="galerie"><i>変</i>Transformations</button>
-<button class="item" data-vue="comparateur"><i>比</i>Comparateur</button>
-<button class="item" data-vue="arene"><i>戦</i>Arène de combat</button>
-<button class="item" data-vue="quiz"><i>問</i>Quiz anime</button>
-<button class="item" data-vue="favoris"><i>心</i>Favoris</button>
-<button class="item" data-vue="stats"><i>数</i>Statistiques</button>
-<button class="item" data-vue="infos"><i>書</i>Comment ça marche</button>
+<button class="item" data-vue="accueil"><i>🏠</i>Accueil</button>
+<button class="item" data-vue="persos"><i>👥</i>Personnages</button>
+<button class="item" data-vue="tierlist"><i>🏆</i>Tier list</button>
+<button class="item" data-vue="galerie"><i>⚡</i>Transformations</button>
+<button class="item" data-vue="comparateur"><i>⚖️</i>Comparateur</button>
+<button class="item" data-vue="arene"><i>⚔️</i>Arène de combat</button>
+<button class="item" data-vue="quiz"><i>❓</i>Quiz anime</button>
+<button class="item" data-vue="favoris"><i>❤️</i>Favoris</button>
+<button class="item" data-vue="stats"><i>📊</i>Statistiques</button>
+<button class="item" data-vue="infos"><i>ℹ️</i>Comment ça marche</button>
 </div>
 <h3>Classer les personnages</h3>
 <select id="tri" aria-label="Classer les personnages"></select>
@@ -144,7 +145,12 @@ h1 span:first-child::after{content:attr(data-t);position:absolute;inset:0;color:
 .rSSS .face::after,.rSS .face::after,.rS .face::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-80%;width:45%;rotate:18deg;background:linear-gradient(90deg,transparent,#ff7ad966,#fff9,#6ae3ff66,transparent)}
 .ecran .face::after{animation:reflet 3.6s var(--d) infinite}
 @keyframes reflet{0%,55%{left:-80%}100%{left:150%}}
-.carte .kj{position:absolute;left:0;right:0;top:19%;text-align:center;font:clamp(4.6rem,20vw,6rem)/1.15 var(--kanji);color:#fff;text-shadow:3px 3px 0 #0008,0 0 22px var(--c),0 0 46px var(--c)}
+.port{display:block;overflow:hidden;position:relative}
+.port img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.port em{position:absolute;inset:0;display:grid;place-items:center;font:400 2.2em var(--titre);color:#fff;text-shadow:0 0 16px var(--c,var(--th))}
+.carte .port{position:absolute;inset:0;font-size:1.6rem}
+.carte .port::after{content:"";position:absolute;inset:0;background:linear-gradient(#05040a99,transparent 24%,transparent 55%,#05040ab3)}
+.titre-rang .port{width:70px;height:70px;flex:none;padding:0;border:3px solid var(--r);border-radius:50%;font-size:.9rem}
 .vert{position:absolute;right:5px;top:30%;writing-mode:vertical-rl;font:400 .72rem var(--titre);letter-spacing:.2em;text-transform:uppercase;color:#ffffff8c;max-height:44%;overflow:hidden;white-space:nowrap}
 .rg{position:absolute;top:4px;left:10px;font:400 2.5rem/1.1 var(--titre);font-style:italic;color:var(--r);text-shadow:2px 2px 0 #000,0 0 14px var(--r)}
 .num{position:absolute;top:8px;right:9px;text-align:right;font:400 2rem/1 var(--titre);font-style:italic;text-shadow:2px 2px 0 #000}
@@ -166,7 +172,8 @@ h1 span:first-child::after{content:attr(data-t);position:absolute;inset:0;color:
 #arene>h2{margin:0 0 12px;text-align:center;font:400 2.5rem var(--titre);font-style:italic;letter-spacing:.06em;text-shadow:4px 4px 0 var(--th)}
 .ring{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .cote{position:relative;min-width:0;padding:14px 10px;text-align:center;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 65%,#111),#0c0a18 75%);border-bottom:4px solid var(--c);transition:filter .4s,scale .4s}
-.cote .kj{display:block;font:4.6rem/1.3 var(--kanji);text-shadow:0 0 22px var(--c),0 0 40px var(--c)}
+.cote .kj{display:block}
+.cote .port{width:100%;max-width:128px;aspect-ratio:3/4;margin:0 auto 8px;border-radius:10px;box-shadow:0 0 0 2px var(--c),0 0 22px var(--c);font-size:1.3rem}
 .nom{display:flex;align-items:center;justify-content:center;min-height:2.5em;font:400 1.1rem/1.15 var(--titre);text-transform:uppercase}
 .pw{display:block;font:400 2.4rem/1.1 var(--titre);font-style:italic;color:var(--c)}
 .pv{height:13px;margin:6px 4px 10px;background:#000;border:1px solid #ffffff66;transform:skewX(-18deg)}
@@ -219,7 +226,7 @@ h1 span:first-child::after{content:attr(data-t);position:absolute;inset:0;color:
 .tier>b{display:grid;place-items:center;font:400 1.5rem var(--titre);font-style:italic;background:var(--r);color:#0b0914}
 .tier>div{display:flex;flex-wrap:wrap;gap:5px;padding:6px;min-height:66px;align-content:flex-start}
 .puce{width:64px;padding:4px 2px;background:color-mix(in srgb,var(--c) 32%,#100d1d);border:0;border-bottom:3px solid var(--c);text-align:center;overflow:hidden}
-.puce i{display:block;font:normal 1.5rem/1.3 var(--kanji)}
+.puce .port{width:100%;height:66px;margin-bottom:3px;font-size:.7rem}
 .puce span{display:block;height:2.3em;overflow:hidden;font-size:.62rem;line-height:1.15}
 .puce[aria-pressed=true]{outline:3px solid #fff}
 #deplace{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px;background:#0b0916f7;border-top:3px solid var(--th);text-align:center}
@@ -228,7 +235,7 @@ h1 span:first-child::after{content:attr(data-t);position:absolute;inset:0;color:
 #raz{display:block;margin:14px auto;padding:9px 16px;background:none;border:1px solid #ffffff44;border-radius:6px}
 .orbes{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;margin-top:8px}
 .orbes button{width:74px;padding:0;background:none;border:0;font-size:.68rem;line-height:1.15}
-.orbes i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 4px;border-radius:50%;font:normal 1.5rem var(--kanji);background:radial-gradient(circle,#0b0914 30%,var(--f));box-shadow:0 0 14px var(--f)}
+.orbes .port{width:58px;height:58px;margin:0 auto 5px;border-radius:50%;font-size:.65rem;box-shadow:0 0 0 2px var(--f),0 0 14px var(--f)}
 .gal{margin:10px 0;padding:12px;background:#151226;border-left:4px solid var(--c)}
 .gal b{font:400 1.15rem var(--titre);text-transform:uppercase}
 .gal small{margin-left:8px;color:#a7a2c8}
@@ -245,7 +252,10 @@ h1 span:first-child::after{content:attr(data-t);position:absolute;inset:0;color:
 .barre-l i{display:block;height:14px;background:#e0527f;border-radius:0 4px 4px 0}
 .barre-l b{text-align:right}
 .indice-q{margin:12px 0;padding:18px 14px;background:#151226;border:1px solid #ffffff22;text-align:center;font-size:1.15rem}
-.mystere{display:block;font:5.5rem/1.3 var(--kanji);text-shadow:0 0 26px var(--th),0 0 50px var(--th)}
+.mystere{display:block;margin-bottom:8px}
+.mystere .port{width:150px;height:215px;margin:0 auto;border-radius:12px;font-size:1.6rem;box-shadow:0 0 26px var(--th)}
+.mystere img{filter:blur(15px) saturate(1.3);transform:scale(1.18);transition:filter .5s,transform .5s}
+.mystere.net img{filter:none;transform:none}
 .reponses{display:grid;gap:8px}
 .reponses button,.quiz-btn{padding:13px;background:#110e20;border:1px solid #ffffff33;border-radius:6px;font-weight:700}
 .reponses button.bon{background:#17703f;border-color:#5dffa0}
@@ -296,6 +306,7 @@ h1 span:first-child::after{content:attr(data-t);position:absolute;inset:0;color:
 <p class="note">La <strong>puissance</strong> est la moyenne de Force, Vitesse, Défense et Énergie, sur une échelle commune à tous les animes. Elle donne le rang :</p>
 <div id="regles"></div>
 <p class="note">Chaque carte montre la forme la plus forte. Les combats comparent seulement ces notes.</p>
+<p class="note">Portraits fournis par <a href="https://anilist.co" style="color:inherit">AniList</a>. Les personnages et leurs images appartiennent à leurs auteurs. Site de fan, sans but commercial.</p>
 <p class="note">Ce sont des estimations de fan, pas des chiffres officiels. Pour Joy Boy, Imu et Nika, très peu montrés, ce sont surtout des suppositions. Attention aux spoilers.</p>
 </section>
 </main>
@@ -314,7 +325,8 @@ h1 span:first-child::after{content:attr(data-t);position:absolute;inset:0;color:
 #geant{position:absolute;top:50%;left:0;translate:0 -50%;white-space:nowrap;font:400 9rem/1 var(--titre);font-style:italic;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--c) 45%,transparent);animation:geant 14s linear infinite}
 @keyframes geant{to{translate:-50% -50%}}
 #aura{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
-#kj{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:clamp(6.5rem,34vw,9rem) var(--kanji);color:#fff;text-shadow:4px 4px 0 #0009,0 0 26px var(--c),0 0 70px var(--c);animation:respire 2.2s ease-in-out infinite}
+#kj{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;animation:respire 2.2s ease-in-out infinite}
+#kj .port{width:min(50vw,200px);aspect-ratio:2/3;border-radius:16px;font-size:2rem;box-shadow:0 0 0 3px var(--c),0 0 30px var(--c),0 0 80px var(--c)}
 @keyframes respire{50%{scale:1.07}}
 #cri{position:absolute;left:-8%;right:-8%;top:64%;rotate:-6deg;padding:8px 0;text-align:center;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#000e 12% 88%,transparent);font:400 2rem/1.1 var(--titre);font-style:italic;text-transform:uppercase;text-shadow:3px 3px 0 color-mix(in srgb,var(--c) 45%,#000),0 0 8px #000}
 #cri small{display:block;font-size:1.1rem;color:#ffd43b}
@@ -371,7 +383,7 @@ h1 span:first-child::after{content:attr(data-t);position:absolute;inset:0;color:
 </div>
 </div>
 <script>
-const U={"One Piece":["#ff5d6c","海"],"Naruto":["#ff9a1f","忍"],"Bleach":["#6fb7ff","魂"],"Dragon Ball":["#ffd43b","気"],"Demon Slayer":["#3ee0a6","鬼"],"Jujutsu Kaisen":["#b388ff","呪"],"My Hero Academia":["#4ade80","英"],"Hunter x Hunter":["#a3e635","狩"],"L'Attaque des Titans":["#d9a066","巨"],"Fairy Tail":["#ff7a9a","竜"],"Black Clover":["#5eead4","魔"],"One Punch Man":["#ff8a65","拳"],"JoJo's Bizarre Adventure":["#f0abfc","星"],"Solo Leveling":["#818cf8","影"],"Chainsaw Man":["#ff4d4d","刃"]};
+const U={"One Piece":["#ff5d6c"],"Naruto":["#ff9a1f"],"Bleach":["#6fb7ff"],"Dragon Ball":["#ffd43b"],"Demon Slayer":["#3ee0a6"],"Jujutsu Kaisen":["#b388ff"],"My Hero Academia":["#4ade80"],"Hunter x Hunter":["#a3e635"],"L'Attaque des Titans":["#d9a066"],"Fairy Tail":["#ff7a9a"],"Black Clover":["#5eead4"],"One Punch Man":["#ff8a65"],"JoJo's Bizarre Adventure":["#f0abfc"],"Solo Leveling":["#818cf8"],"Chainsaw Man":["#ff4d4d"]};
 const STATS=["Force","Vitesse","Défense","Énergie","Technique","Intelligence"];
 const RANGS=[["SSS",96,"DIVIN","#ffe27a"],["SS",93,"MYTHIQUE","#ff8a3d"],["S",85,"LÉGENDAIRE","#ff6ad5"],["A",70,"ÉLITE","#9d8cff"],["B",50,"CONFIRMÉ","#4fd1ff"],["C",0,"HUMAIN ENTRAÎNÉ","#7ee08a"]];
 // nom, anime, pouvoirs, époque, stats de la forme la plus forte, formes "nom:couleur:écart de puissance"
@@ -513,7 +525,6 @@ const calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const puissance=v=>Math.round((v[0]+v[1]+v[2]+v[3])/4);
 const rang=pw=>RANGS.find(r=>pw>=r[1]);
 P.forEach(p=>p.pw=puissance(p.v));
-const KANJI={"Monkey D. Luffy":"王","Roronoa Zoro":"剣","Sanji":"脚","Nami":"嵐","Trafalgar Law":"医","Shanks":"覇","Gol D. Roger":"海","Barbe Blanche":"震","Kaido":"龍","Monkey D. Garp":"鉄","Dracule Mihawk":"鷹","Joy Boy":"喜","Imu":"闇","Nika":"陽","Rocks D. Xebec":"岩","Big Mom":"魂","Barbe Noire":"黒","Akainu":"犬","Kizaru":"光","Aokiji":"氷","Silvers Rayleigh":"冥","Naruto Uzumaki":"忍","Sasuke Uchiha":"雷","Sakura Haruno":"桜","Kakashi Hatake":"写","Itachi Uchiha":"幻","Madara Uchiha":"斑","Ichigo Kurosaki":"護","Rukia Kuchiki":"雪","Byakuya Kuchiki":"千","Sôsuke Aizen":"鏡","Kisuke Urahara":"紅","Kenpachi Zaraki":"斬","Son Goku":"悟","Vegeta":"誇","Zeno":"全","Whis":"天","Beerus":"破","Vegetto":"合","Gogeta":"融","Jiren":"力","Broly":"狂","Gohan":"獣","Freezer":"帝","Piccolo":"智","Trunks du futur":"未","Cell":"完","Majin Boo":"魔","C-18":"機","Krilin":"円","Tanjirô Kamado":"炭","Zenitsu Agatsuma":"善","Yoriichi Tsugikuni":"日","Muzan Kibutsuji":"鬼","Kyojuro Rengoku":"炎","Satoru Gojô":"無","Ryomen Sukuna":"呪","Yuta Okkotsu":"愛","Yuji Itadori":"虎","Izuku Midoriya":"緑","All Might":"和","Katsuki Bakugo":"爆","Shoto Todoroki":"轟","Tomura Shigaraki":"崩","Meruem":"蟻","Isaac Netero":"仏","Gon Freecss":"拳","Killua Zoldyck":"電","Hisoka":"奇","Eren Yeager":"自","Mikasa Ackerman":"絆","Livaï Ackerman":"兵","Reiner Braun":"鎧","Armin Arlert":"知","Natsu Dragnir":"火","Erza Scarlett":"騎","Grey Fullbuster":"凍","Lucy Heartfilia":"星","Gildarts Clive":"砕","Acnologia":"竜","Asta":"反","Yuno":"風","Yami Sukehiro":"暗","Noelle Silva":"水","Lucius Zogratis":"時","Saitama":"一","Garou":"狼","Boros":"宙","Tatsumaki":"巻","Genos":"焼","Jotaro Kujo":"承","DIO":"世","Giorno Giovanna":"命","Josuke Higashikata":"直","Sung Jin-Woo":"影","Thomas Andre":"巨","Cha Hae-In":"舞","Makima":"支","Denji":"鋸","Power":"血","Aki Hayakawa":"狐","Minato Namikaze":"閃","Jiraiya":"蛙","Hashirama Senju":"森","Nagato":"痛","Obito Uchiha":"面","Might Guy":"門","Gaara":"砂","Kaguya Ôtsutsuki":"祖","Shikamaru Nara":"策","Hinata Hyûga":"眼","Genryûsai Yamamoto":"焔","Yhwach":"神","Tôshirô Hitsugaya":"冬","Ulquiorra Cifer":"虚","Grimmjow Jaegerjaquez":"豹","Yoruichi Shihôin":"瞬","Orihime Inoue":"盾","Megumi Fushiguro":"十","Toji Fushiguro":"縛","Kento Nanami":"七","Aoi Todo":"友","Kenjaku":"脳","Antares":"滅","Beru":"翅","Igris":"赤","Go Gun-Hee":"長","Kurapika":"鎖","Chrollo Lucilfer":"盗","Neferpitou":"猫","Leorio":"薬"};
 const INFOS={"Monkey D. Luffy":["Jeune pirate au chapeau de paille parti chercher le One Piece. Son fruit, longtemps pris pour du caoutchouc, est celui du dieu Nika.","Gomu Gomu no Pistol;Red Roc;Bajrang Gun"],"Roronoa Zoro":["Premier compagnon de Luffy, il s'entraîne sans relâche pour devenir le meilleur sabreur du monde.","Oni Giri;Sanzen Sekai;Ashura"],"Sanji":["Cuisinier de l'équipage, formé par Zeff. Il se bat avec les pieds pour protéger ses mains.","Diable Jambe;Ifrit Jambe;Sky Walk"],"Nami":["Navigatrice de l'équipage, elle rêve de dessiner la carte du monde entier.","Thunderbolt Tempo;Mirage Tempo;Zeus Breeze Tempo"],"Trafalgar Law":["Chirurgien et capitaine des Heart Pirates, survivant de la tragédie de Flevance.","Room;Shambles;K-Room"],"Shanks":["Capitaine roux et ancien mousse de Roger. Il a confié son chapeau de paille à un enfant.","Haki des rois;Kamusari;Observation avancée"],"Gol D. Roger":["Le roi des pirates, arrivé au bout de Grand Line. Son exécution a lancé l'ère de la piraterie.","Kamusari;Haki des rois;Voix de toutes choses"],"Barbe Blanche":["Longtemps appelé l'homme le plus fort du monde, il considérait son équipage comme ses fils.","Onde sismique;Coup de naginata;Fissure de l'air"],"Kaido":["Ancien empereur et maître de Wano, réputé impossible à tuer.","Boro Breath;Ragnarok;Raimei Hakke"],"Monkey D. Garp":["Héros de la Marine, célèbre pour avoir affronté Roger à de nombreuses reprises.","Galaxy Impact;Genkotsu Meteor;Haki de l'armement"],"Dracule Mihawk":["Le meilleur sabreur du monde. Il a entraîné son propre rival pendant deux ans.","Lame tranchante à distance;Coup de Yoru;Haki de l'armement"],"Joy Boy":["Figure du Siècle oublié, présenté comme le premier pirate. Son histoire reste en grande partie inconnue.","Haki des rois conservé;Tambours de la libération;Fruit du dieu du Soleil"],"Imu":["Être caché qui règne sur le Gouvernement mondial depuis des siècles.","Possession;Pactes démoniaques;Haki des rois"],"Nika":["Dieu du Soleil des légendes, associé à la joie et à la libération des esclaves.","Corps élastique;Tambours de la libération;Liberté totale"],"Rocks D. Xebec":["Capitaine d'un équipage redoutable où ont servi de futurs empereurs. Il est tombé à God Valley.","Haki des rois;Sabre;Commandement de l'équipage"],"Big Mom":["Ancienne impératrice qui a bâti son royaume en mariant ses nombreux enfants.","Soru Soru no Mi;Prométhée;Ikoku"],"Barbe Noire":["Traître à son ancien équipage, il est le seul connu à posséder deux fruits du démon.","Kurouzu;Black Hole;Onde sismique"],"Akainu":["Amiral en chef de la Marine, partisan d'une justice sans pitié.","Dai Funka;Meigo;Corps de magma"],"Kizaru":["Amiral à l'air nonchalant qui se déplace à la vitesse de la lumière.","Yasakani no Magatama;Ama no Murakumo;Coup de pied lumineux"],"Aokiji":["Ancien amiral qui a quitté la Marine après un duel pour le poste de chef.","Ice Age;Ice Time;Pheasant Beak"],"Silvers Rayleigh":["Second du roi des pirates, il a enseigné le Haki à la nouvelle génération.","Haki de l'armement;Haki des rois;Sabre"],"Naruto Uzumaki":["Orphelin rejeté parce qu'il abrite Kurama, il devient le héros de Konoha puis Hokage.","Rasengan;Multiclonage;Rasen Shuriken"],"Sasuke Uchiha":["Survivant de son clan, longtemps guidé par la vengeance avant de revenir protéger son village.","Chidori;Amaterasu;Flèche d'Indra"],"Sakura Haruno":["Membre de l'équipe 7, formée par Tsunade au ninjutsu médical.","Coup surpuissant;Soins;Sceau Byakugô"],"Kakashi Hatake":["Chef de l'équipe 7, connu comme le ninja copieur, puis sixième Hokage.","Raikiri;Sharingan;Kamui"],"Itachi Uchiha":["Prodige qui a porté seul la faute du massacre de son clan pour protéger son village et son frère.","Tsukuyomi;Amaterasu;Susanoo"],"Madara Uchiha":["Cofondateur de Konoha devenu son pire ennemi, auteur du plan de l'Œil de la Lune.","Météore céleste;Susanoo parfait;Limbo"],"Minato Namikaze":["Quatrième Hokage, mort en protégeant le village du démon à neuf queues.","Hiraishin;Rasengan;Barrière de téléportation"],"Jiraiya":["L'un des trois Sannin légendaires, écrivain et maître dévoué.","Rasengan géant;Invocation de crapauds;Aiguilles de cheveux"],"Hashirama Senju":["Premier Hokage, surnommé le dieu des ninjas.","Mokuton;Statue aux mille bras;Mode Ermite"],"Nagato":["Orphelin d'Ame au Rinnegan, il dirige l'Akatsuki à travers les corps de Pain.","Shinra Tensei;Chibaku Tensei;Les six chemins"],"Obito Uchiha":["Ancien coéquipier de Kakashi, il agit derrière le masque de Tobi.","Kamui;Mokuton;Orbes de vérité"],"Might Guy":["Expert du taijutsu et éternel rival de Kakashi, preuve que l'effort vaut le talent.","Lotus;Paon du matin;Nuit de Gai"],"Gaara":["Ancien hôte de Shukaku devenu Kazekage après avoir appris à s'ouvrir aux autres.","Bouclier de sable;Tombeau du désert;Pyramide de sable"],"Kaguya Ôtsutsuki":["Venue d'ailleurs, elle a mangé le fruit de l'Arbre divin et possédé la première le chakra.","Os de cendre;Changement de dimension;Orbe d'anéantissement"],"Shikamaru Nara":["Stratège paresseux mais génial, devenu conseiller du Hokage.","Manipulation des ombres;Étreinte de l'ombre;Plan à long terme"],"Hinata Hyûga":["Héritière timide de son clan, qui trouve peu à peu son courage.","Byakugan;Poing souple;Poings des lions jumeaux"],"Ichigo Kurosaki":["Lycéen qui voit les esprits et devient Shinigami remplaçant pour protéger ses proches.","Getsuga Tenshô;Tensa Zangetsu;Masque de Hollow"],"Rukia Kuchiki":["Shinigami qui a transmis ses pouvoirs à un lycéen, devenue capitaine.","Tsukishiro;Hakuren;Hakka no Togame"],"Byakuya Kuchiki":["Capitaine de la 6e division et chef d'une grande famille noble.","Senbonzakura Kageyoshi;Senkei;Kidô"],"Sôsuke Aizen":["Ancien capitaine qui manipule tout le monde grâce à son illusion parfaite.","Kyôka Suigetsu;Hadô n°90;Fusion au Hôgyoku"],"Kisuke Urahara":["Ancien capitaine exilé, inventeur génial qui tient une petite boutique.","Nake Benihime;Chikasumi no Tate;Kannonbiraki"],"Kenpachi Zaraki":["Capitaine de la 11e division, qui ne vit que pour le combat.","Nozarashi;Kendô;Bankai"],"Genryûsai Yamamoto":["Fondateur du Gotei 13 et capitaine-commandant pendant mille ans.","Ryûjin Jakka;Zanka no Tachi;Jôkaku Enjô"],"Yhwach":["Père des Quincy, il veut effacer la frontière entre la vie et la mort.","The Almighty;Auswählen;Vol de pouvoirs"],"Tôshirô Hitsugaya":["Jeune prodige à la tête de la 10e division.","Hyôrinmaru;Daiguren Hyôrinmaru;Sennen Hyôrô"],"Ulquiorra Cifer":["Quatrième Espada, froid et méthodique, qui finit par s'interroger sur le cœur.","Cero Oscuras;Lanza del Relámpago;Regard analytique"],"Grimmjow Jaegerjaquez":["Sixième Espada, violent et fier, qui veut sa revanche à tout prix.","Gran Rey Cero;Desgarrón;Pantera"],"Yoruichi Shihôin":["Ancienne capitaine surnommée la déesse de la vitesse.","Shunpo;Shunkô;Transformation en chat"],"Orihime Inoue":["Lycéenne dont les barrettes lui donnent le pouvoir de rejeter les événements.","Santen Kesshun;Sôten Kisshun;Koten Zanshun"],"Son Goku":["Saiyan envoyé sur Terre, toujours à la recherche d'un adversaire plus fort.","Kamehameha;Genkidama;Téléportation"],"Vegeta":["Prince des Saiyans, ancien envahisseur devenu défenseur de la Terre.","Final Flash;Galick Gun;Big Bang Attack"],"Vegetto":["Fusion de Goku et Vegeta grâce aux boucles des Kaioshin.","Kamehameha final;Épée spirituelle;Big Bang Kamehameha"],"Gogeta":["Fusion obtenue par la danse, aussi rapide que dévastatrice.","Stardust Breaker;Kamehameha;Soul Punisher"],"Jiren":["Guerrier de l'Univers 11 qui ne croit qu'en la force.","Power Impact;Regard repoussant;Explosion d'énergie"],"Broly":["Saiyan exilé enfant, dont la colère fait grimper la puissance sans limite.","Gigantic Roar;Gigantic Meteor;Adaptation au combat"],"Gohan":["Fils aîné de Goku, savant plus que bagarreur, mais terrible quand on touche aux siens.","Masenko;Kamehameha;Makankosappo"],"Freezer":["Tyran galactique qui a détruit la planète Vegeta.","Death Beam;Death Ball;Survie dans l'espace"],"Piccolo":["Ancien ennemi devenu maître et protecteur de Gohan.","Makankosappo;Masenko;Régénération"],"Trunks du futur":["Venu d'un avenir ravagé pour changer le cours de l'histoire.","Burning Attack;Épée;Final Flash"],"Cell":["Création du docteur Gero, qui absorbe les cyborgs pour devenir parfait.","Kamehameha solaire;Régénération;Cell Juniors"],"Majin Boo":["Créature magique réveillée après des millénaires de sommeil.","Rayon transformateur;Absorption;Régénération"],"C-18":["Humaine transformée en cyborg, devenue mère et combattante pour la Terre.","Kienzan;Barrière;Énergie illimitée"],"Krilin":["Meilleur ami de Goku et l'un des plus courageux guerriers humains.","Kienzan;Kamehameha;Taiyôken"],"Zeno":["Souverain de tous les univers, à l'allure d'enfant, capable d'en effacer un d'un geste.","Effacement;Autorité absolue;Organisation du Tournoi"],"Whis":["Ange au service du dieu de la Destruction et maître d'arts martiaux.","Retour dans le temps;Maîtrise instinctive;Voyage rapide"],"Beerus":["Dieu de la Destruction de l'Univers 7, gourmand et soupe au lait.","Hakai;Sphère de destruction;Frappe divine"],"Tanjirô Kamado":["Vendeur de charbon devenu pourfendeur pour rendre à sa sœur sa forme humaine.","Souffle de l'eau;Danse du dieu du feu;Odorat surdéveloppé"],"Zenitsu Agatsuma":["Pourfendeur peureux qui devient redoutable une fois endormi.","Éclair foudroyant;Septième forme;Ouïe fine"],"Yoriichi Tsugikuni":["Bretteur d'une époque ancienne, créateur du premier souffle.","Souffle du soleil;Monde transparent;Marque"],"Muzan Kibutsuji":["Le premier démon, qui cherche depuis mille ans à vaincre le soleil.","Régénération;Fouets de chair;Création de démons"],"Kyojuro Rengoku":["Pilier de la flamme, tombé en protégeant les passagers d'un train.","Shiranui;Nobori Enten;Rengoku"],"Satoru Gojô":["Exorciste le plus fort de son époque et professeur au lycée de Tokyo.","Infini;Violet;Vide infini"],"Ryomen Sukuna":["Roi des fléaux venu de l'ère Heian, scellé dans ses doigts maudits.","Démantèlement;Découpe;Sanctuaire démoniaque"],"Yuta Okkotsu":["Élève hanté par son amie d'enfance, devenu exorciste de classe spéciale.","Copie de sorts;Rika;Amour véritable"],"Yuji Itadori":["Lycéen qui a avalé un doigt maudit pour sauver ses amis.","Poing divergent;Éclair noir;Découpe"],"Megumi Fushiguro":["Exorciste qui invoque des shikigami à partir de son ombre.","Chiens divins;Nue;Mahoraga"],"Toji Fushiguro":["Né sans énergie occulte mais doté d'un corps hors norme, il est devenu tueur à gages.","Lance inversée;Chaîne de mille lieues;Sens surhumains"],"Kento Nanami":["Ancien salarié revenu exorciser, calme et rigoureux.","Ratio 7:3;Éclair noir;Effondrement"],"Aoi Todo":["Élève de Kyoto bruyant et génial, au combat comme en amitié.","Boogie Woogie;Éclair noir;Corps à corps"],"Kenjaku":["Sorcier millénaire qui change de corps pour mener son plan.","Manipulation des fléaux;Antigravité;Changement de corps"],"Izuku Midoriya":["Né sans alter, il hérite du One For All et veut devenir un grand héros.","Detroit Smash;Black Whip;Full Cowling"],"All Might":["Symbole de la paix, qui a inspiré toute une génération de héros.","Detroit Smash;Texas Smash;United States of Smash"],"Katsuki Bakugo":["Camarade d'enfance explosif, déterminé à devenir le numéro un.","AP Shot;Howitzer Impact;Stun Grenade"],"Shoto Todoroki":["Fils d'Endeavor, il apprend à accepter ses deux pouvoirs.","Mur de glace;Flashfreeze Heatwave;Flammes"],"Tomura Shigaraki":["Chef de la Ligue des vilains, recueilli et façonné par All For One.","Désintégration;All For One;Alters multiples"],"Meruem":["Roi des Fourmis-Chimères, né tout-puissant, transformé par une joueuse de gungi.","Absorption d'aura;Photons;Queue"],"Isaac Netero":["Président de l'association des Hunters et maître du Nen.","Guanyin aux cent bras;Main zéro;Prière"],"Gon Freecss":["Garçon devenu Hunter pour retrouver son père.","Jajanken;Canne à pêche;Sens aiguisés"],"Killua Zoldyck":["Héritier d'une famille d'assassins qui choisit l'amitié plutôt que le métier.","Kanmuru;Vitesse divine;Narukami"],"Hisoka":["Magicien imprévisible qui traque les adversaires prometteurs.","Bungee Gum;Texture Surprise;Cartes tranchantes"],"Kurapika":["Dernier survivant de son clan, il traque la Brigade Fantôme.","Chaîne du jugement;Chaîne de soin;Emperor Time"],"Chrollo Lucilfer":["Chef de la Brigade Fantôme et voleur de pouvoirs.","Skill Hunter;Marque-page;Combat au couteau"],"Neferpitou":["Membre de la garde royale, fidèle au roi jusqu'au bout.","Terpsichora;Docteur Blythe;En gigantesque"],"Leorio":["Étudiant en médecine devenu Hunter, au grand cœur.","Poing à distance;Premiers soins;Couteau"],"Eren Yeager":["Après la chute de sa ville, il jure d'exterminer les Titans, puis déclenche le Grand Terrassement.","Durcissement;Coordonnée;Grand Terrassement"],"Mikasa Ackerman":["Amie d'enfance d'Eren, combattante exceptionnelle prête à tout pour le protéger.","Équipement tridimensionnel;Double lame;Lances foudroyantes"],"Livaï Ackerman":["Caporal-chef du Bataillon d'exploration, d'une précision redoutable.","Rotation tranchante;Équipement tridimensionnel;Lances foudroyantes"],"Reiner Braun":["Guerrier de Mahr infiltré, déchiré entre deux camps.","Cuirasse;Charge;Durcissement"],"Armin Arlert":["Stratège au grand cœur qui rêve depuis toujours de voir la mer.","Explosion colossale;Analyse;Diversion"],"Natsu Dragnir":["Mage élevé par un dragon, tête brûlée de sa guilde.","Hurlement du dragon de feu;Poing d'acier enflammé;Flamme de la foudre"],"Erza Scarlett":["Mage redoutée de la guilde, aux dizaines d'armures.","Armure de la Roue céleste;Armure du Purgatoire;Rééquipement"],"Grey Fullbuster":["Mage de glace qui traque les démons.","Ice Make;Lance de glace;Magie de tueur de démons"],"Lucy Heartfilia":["Constellationniste qui rêve d'écrire des romans.","Aquarius;Leo;Star Dress"],"Gildarts Clive":["Mage surpuissant de la guilde, souvent parti en mission.","Crash;All Crush;Frappe destructrice"],"Acnologia":["Chasseur de dragons devenu dragon noir, menace ultime.","Dévoreur de magie;Hurlement;Forme humaine"],"Asta":["Né sans magie, il veut devenir Empereur-Mage grâce à ses épées.","Épée tueuse de démons;Black Divider;Union démoniaque"],"Yuno":["Ami et rival d'enfance, porteur d'un grimoire à quatre feuilles.","Magie du vent;Esprit Sylphe;Magie des étoiles"],"Yami Sukehiro":["Capitaine du Taureau Noir, qui pousse chacun à dépasser ses limites.","Entaille dimensionnelle;Lame des ténèbres;Ki"],"Noelle Silva":["Noble mal-aimée de sa famille qui apprend à maîtriser l'eau.","Rugissement du dragon des mers;Armure de Valkyrie;Nid protecteur"],"Lucius Zogratis":["Personnalité cachée derrière l'Empereur-Mage, il veut recréer le monde.","Magie du temps;Magie des âmes;Armée d'anges"],"Saitama":["Héros devenu si fort après son entraînement qu'il s'ennuie au combat.","Coup normal;Série de coups;Coup sérieux"],"Garou":["Ancien disciple d'un grand maître, qui se proclame chasseur de héros.","Poing de l'eau qui coule;Copie des techniques;Éveil cosmique"],"Boros":["Pirate de l'espace venu chercher un adversaire digne de lui.","Canon destructeur d'étoile;Libération;Régénération"],"Tatsumaki":["Héroïne de classe S au caractère bien trempé, surnommée la Tornade.","Télékinésie;Barrière;Pluie de débris"],"Genos":["Cyborg et disciple de Saitama, à la recherche de celui qui a détruit sa ville.","Canon incinérateur;Tirs en rafale;Propulseurs"],"Jotaro Kujo":["Lycéen parti en Égypte affronter un vampire pour sauver sa mère.","Ora Ora;Star Finger;Arrêt du temps"],"DIO":["Vampire ennemi de la famille Joestar sur plusieurs générations.","Muda Muda;Arrêt du temps;Rouleau compresseur"],"Giorno Giovanna":["Jeune homme qui rêve de prendre la tête d'un gang pour le rendre meilleur.","Création de vie;Retour à zéro;Muda Muda"],"Josuke Higashikata":["Lycéen généreux de Morio, qui s'emporte si on moque sa coiffure.","Réparation;Dora Dora;Soins"],"Sung Jin-Woo":["Chasseur le plus faible devenu Monarque des Ombres grâce à un mystérieux Système.","Extraction des ombres;Échange d'ombres;Autorité du Dirigeant"],"Thomas Andre":["Chasseur de rang national à la force colossale.","Renforcement;Saisie;Frappe de Goliath"],"Cha Hae-In":["Chasseuse de rang S et excellente épéiste.","Danse de l'épée;Odorat du mana;Épée de lumière"],"Antares":["Roi des dragons et Monarque de la Destruction.","Souffle de destruction;Forme dragon;Armée de dragons"],"Beru":["Ancien roi fourmi devenu un soldat d'ombre très fidèle.","Griffes;Soins;Cri"],"Igris":["Chevalier rouge, premier grand soldat d'ombre.","Maîtrise de l'épée;Charge;Garde rapprochée"],"Go Gun-Hee":["Président de l'Association des chasseurs de Corée.","Puissance du Dirigeant;Magie;Autorité"],"Makima":["Chasseuse de démons au calme inquiétant, qui contrôle les autres.","Contrôle;Frappe invisible;Contrats"],"Denji":["Jeune homme endetté qui fusionne avec son chien-démon Pochita.","Tronçonneuses;Régénération par le sang;Chaîne"],"Power":["Démone du sang capricieuse et menteuse, mais attachante.","Marteau de sang;Lances de sang;Manipulation du sang"],"Aki Hayakawa":["Chasseur sérieux qui veut venger sa famille.","Démon Renard;Démon du Futur;Épée-clou"]};
 const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
 const fort=(x,y)=>y.pw-x.pw||y.v[4]-x.v[4];
@@ -548,13 +559,86 @@ for(const id of["a","b","c1","c2"])for(const s in U){const g=document.createElem
 const lis=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const ecris=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let favoris=new Set(lis("ad-favoris",[])),mesTiers=lis("ad-tiers",{});
+/* portraits : chargés par le navigateur depuis AniList, base publique d'anime */
+const NOMS_ANILIST={"Barbe Blanche":["Edward Newgate","Whitebeard"],"Barbe Noire":["Marshall D. Teach","Blackbeard"],"Big Mom":["Charlotte Linlin","Big Mom"],"Akainu":["Sakazuki","Akainu"],"Kizaru":["Borsalino","Kizaru"],"Aokiji":["Kuzan","Aokiji"],"Monkey D. Garp":["Monkey D. Garp","Garp"],"Imu":["Imu","Im"],"Rocks D. Xebec":["Rocks D. Xebec","Xebec"],"Silvers Rayleigh":["Silvers Rayleigh","Rayleigh"],"Might Guy":["Guy Might","Might Guy","Gai Maito"],"Kaguya Ôtsutsuki":["Kaguya Ootsutsuki"],"Hinata Hyûga":["Hinata Hyuuga"],"Genryûsai Yamamoto":["Genryuusai Yamamoto","Shigekuni Yamamoto"],"Yhwach":["Yhwach","Juha Bach"],"Tôshirô Hitsugaya":["Toushirou Hitsugaya"],"Ulquiorra Cifer":["Ulquiorra","Ulquiorra Schiffer"],"Grimmjow Jaegerjaquez":["Grimmjow"],"Yoruichi Shihôin":["Yoruichi Shihouin","Yoruichi"],"Son Goku":["Goku","Goku Son","Son Goku"],"Zeno":["Zeno","Zenou"],"Vegetto":["Vegetto","Vegito"],"Gohan":["Gohan","Gohan Son"],"Freezer":["Frieza","Freeza","Freezer"],"Trunks du futur":["Trunks","Future Trunks"],"Majin Boo":["Majin Buu","Buu"],"C-18":["Android 18","C-18"],"Krilin":["Krillin","Kuririn"],"Ryomen Sukuna":["Sukuna","Ryoumen Sukuna"],"Kento Nanami":["Kento Nanami","Nanami"],"Livaï Ackerman":["Levi","Levi Ackerman"],"Eren Yeager":["Eren Yeager","Eren Jaeger"],"Natsu Dragnir":["Natsu Dragneel"],"Erza Scarlett":["Erza Scarlet"],"Grey Fullbuster":["Gray Fullbuster"],"Boros":["Boros","Lord Boros"],"DIO":["Dio Brando","DIO"],"Jotaro Kujo":["Joutarou Kuujou","Jotaro Kujo"],"Sung Jin-Woo":["Jinwoo Sung","Sung Jinwoo","Jin-Woo Seong","Shun Mizushino"],"Cha Hae-In":["Haein Cha","Cha Haein","Hae-In Cha"],"Go Gun-Hee":["Gunhee Go","Go Gunhee","Gun-Hee Go"],"Thomas Andre":["Thomas Andre"]};
+const SERIES_ANILIST={"One Piece":/one ?piece/i,"Naruto":/naruto|boruto/i,"Bleach":/bleach/i,"Dragon Ball":/dragon ?ball/i,"Demon Slayer":/kimetsu|demon slayer/i,"Jujutsu Kaisen":/jujutsu/i,"My Hero Academia":/hero academia/i,"Hunter x Hunter":/hunter/i,"L'Attaque des Titans":/shingeki|attack on titan/i,"Fairy Tail":/fairy ?tail/i,"Black Clover":/black clover/i,"One Punch Man":/one[ -]?punch/i,"JoJo's Bizarre Adventure":/jojo/i,"Solo Leveling":/solo leveling|level ?up/i,"Chainsaw Man":/chainsaw/i};
+const VEDETTES={"One Piece":"Monkey D. Luffy","Naruto":"Naruto Uzumaki","Bleach":"Ichigo Kurosaki","Dragon Ball":"Son Goku","Demon Slayer":"Tanjirô Kamado","Jujutsu Kaisen":"Satoru Gojô","My Hero Academia":"Izuku Midoriya","Hunter x Hunter":"Gon Freecss","L'Attaque des Titans":"Eren Yeager","Fairy Tail":"Natsu Dragnir","Black Clover":"Asta","One Punch Man":"Saitama","JoJo's Bizarre Adventure":"Jotaro Kujo","Solo Leveling":"Sung Jin-Woo","Chainsaw Man":"Denji"};
+const tete=s=>P.findIndex(p=>p.n===VEDETTES[s]);
+const DELAI=2100,TROIS_JOURS=2592e5;
+const IMG=lis("ad-img",{}),ABSENT=lis("ad-absent",{}),file=[];
+let lot=5,enCours=false,echecs=0;
+const cherche=n=>NOMS_ANILIST[n]||[n];
+const mots=s=>norm(s).replace(/[-'’]/g,"").split(/[^a-z0-9]+/).filter(Boolean).map(t=>t.replace(/o[ou]/g,"o").replace(/uu/g,"u"));
+const dans=(u,v)=>u.every(t=>v.includes(t));
+function note(noms,res){
+  let best=0;
+  [res.name.full,...(res.name.alternative||[])].forEach((x,rangNom)=>{
+    if(!x)return;const a=mots(x);
+    for(const c of noms){
+      const b=mots(c);if(!a.length||!b.length)continue;
+      const n=dans(a,b)&&dans(b,a)?(rangNom?3:4):dans(b,a)?2:dans(a,b)&&a.some(t=>t.length>2)?1:0;
+      best=Math.max(best,n);
+    }
+  });
+  return best;
+}
+/* garde le portrait seulement si le nom ET l'anime correspondent */
+function choisit(p,liste){
+  let gagnant=null,best=0;
+  for(const r of liste){
+    const u=r.image&&r.image.large;
+    if(!u||!u.startsWith("https://")||u.includes('"')||/default\.(jpg|png)$/.test(u))continue;
+    if(!(r.media?.nodes||[]).some(m=>SERIES_ANILIST[p.s].test((m.title.romaji||"")+" "+(m.title.english||""))))continue;
+    const n=note(cherche(p.n),r);if(n>best){best=n;gagnant=u}
+  }
+  return gagnant;
+}
+const initiales=n=>n.split(/\s+/).filter(w=>!w.endsWith(".")).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+const dedans=i=>{const p=P[i];return IMG[p.n]?`<img src="${IMG[p.n]}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:`<em>${initiales(p.n)}</em>`};
+const port=i=>`<span class="port" data-p="${i}" aria-hidden="true">${dedans(i)}</span>`;
+const affiche=i=>document.querySelectorAll(`.port[data-p="${i}"]`).forEach(el=>el.innerHTML=dedans(i));
+document.addEventListener("error",e=>{const s=e.target.tagName==="IMG"&&e.target.closest(".port");if(s)s.innerHTML=`<em>${initiales(P[s.dataset.p].n)}</em>`},true);
+const attends=ms=>new Promise(r=>setTimeout(r,ms));
+const priorite=f=>file.sort((a,b)=>f(b[0])-f(a[0]));
+async function charge(){
+  if(enCours)return;enCours=true;
+  while(file.length){
+    const g=file.splice(0,lot);
+    const q="query{"+g.map(([i,t],k)=>`c${k}:Page(perPage:6){characters(search:${JSON.stringify(cherche(P[i].n)[t])},sort:FAVOURITES_DESC){...f}}`).join("")+"}fragment f on Character{name{full alternative}image{large}media(perPage:4,sort:POPULARITY_DESC){nodes{title{romaji english}}}}";
+    let rep=null,corps=null;
+    try{rep=await fetch("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({query:q})});corps=await rep.json()}catch{}
+    if(rep?.ok&&corps?.data){
+      echecs=0;
+      g.forEach(([i,t],k)=>{
+        const p=P[i],u=choisit(p,corps.data["c"+k]?.characters||[]);
+        if(u){IMG[p.n]=u;affiche(i)}else if(cherche(p.n)[t+1])file.push([i,t+1]);else ABSENT[p.n]=Date.now();
+      });
+      ecris("ad-img",IMG);ecris("ad-absent",ABSENT);
+    }else if(lot>1&&/complex/i.test(JSON.stringify(corps?.errors||""))){lot=Math.ceil(lot/2);file.unshift(...g)}
+    else{
+      file.unshift(...g);
+      if(++echecs>4)break;
+      await attends(echecs>1||rep?.status===429?60000:8000);
+    }
+    await attends(DELAI);
+  }
+  enCours=false;
+}
+function lanceImages(){
+  const champions=Object.keys(U).map(s=>P[tete(s)]);
+  [...new Set([...champions.sort(fort),...[...P].sort(fort)])]
+    .filter(p=>!IMG[p.n]&&!(Date.now()-ABSENT[p.n]<TROIS_JOURS))
+    .forEach(p=>file.push([P.indexOf(p),0]));
+  charge();
+}
+
 function carte(p,n,k){
-  const c=U[p.s][0],kj=KANJI[p.n]||U[p.s][1],r=rang(p.pw),stat=k!==""&&k!=="n"&&k!=="anime",val=stat?p.v[k]:p.pw;
-  return `<button class="carte r${r[0]}" data-i="${P.indexOf(p)}" style="--c:${c};--r:${r[3]};--d:${n%2*90}ms"><span class="face"><span class="kj" aria-hidden="true">${kj}</span><span class="vert" aria-hidden="true">${p.s}</span><span class="rg">${r[0]}</span><span class="num">${val}<small>${stat?STATS[k].toUpperCase().slice(0,5):"PUISS."}</small></span><span class="bas"><b>${p.n}</b><small>${p.f.at(-1).nom}</small><i style="--v:${val}%"></i></span>${favoris.has(p.n)?'<span class="coeur">♥</span>':""}</span></button>`;
+  const c=U[p.s][0],r=rang(p.pw),stat=k!==""&&k!=="n"&&k!=="anime",val=stat?p.v[k]:p.pw;
+  return `<button class="carte r${r[0]}" data-i="${P.indexOf(p)}" style="--c:${c};--r:${r[3]};--d:${n%2*90}ms"><span class="face">${port(P.indexOf(p))}<span class="vert" aria-hidden="true">${p.s}</span><span class="rg">${r[0]}</span><span class="num">${val}<small>${stat?STATS[k].toUpperCase().slice(0,5):"PUISS."}</small></span><span class="bas"><b>${p.n}</b><small>${p.f.at(-1).nom}</small><i style="--v:${val}%"></i></span>${favoris.has(p.n)?'<span class="coeur">♥</span>':""}</span></button>`;
 }
 const oeil="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle("ecran",e.isIntersecting);if(e.isIntersecting)e.target.classList.add("vu")}),{rootMargin:"40px"}):null;
 function menuAnimes(){
-  $("animes").innerHTML=[["",["#f5f3ff","全"]],...Object.entries(U)].map(([s,[c,k]])=>`<button class="item" data-s="${s}" style="--c:${c}" aria-current="${s===serie}"><i>${k}</i>${s||"Tous les animes"}<small>${s?P.filter(p=>p.s===s).length:P.length}</small></button>`).join("");
+  $("animes").innerHTML=[["",["#f5f3ff"]],...Object.entries(U)].map(([s,[c]])=>`<button class="item" data-s="${s}" style="--c:${c}" aria-current="${s===serie}">${s?port(tete(s)):"<i>★</i>"}${s||"Tous les animes"}<small>${s?P.filter(p=>p.s===s).length:P.length}</small></button>`).join("");
   document.body.style.setProperty("--th",serie?U[serie][0]:"#ff2d6f");
 }
 function grille(){
@@ -564,7 +648,7 @@ function grille(){
   let n=0,html="";
   const groupe=(c,gros,titre,sous,g)=>g.length?`<h2 class="titre-rang" style="--r:${c}"><b>${gros}</b><span>${titre}<small>${sous}${g.length} COMBATTANT${g.length>1?"S":""}</small></span></h2><div class="cartes">${g.map(p=>carte(p,n++,k)).join("")}</div>`:"";
   if(k==="")html=RANGS.map(r=>groupe(r[3],r[0],"RANG "+r[0],r[2]+" · ",L.filter(p=>rang(p.pw)===r))).join("");
-  else if(k==="anime")html=Object.entries(U).map(([s,[c,kj]])=>groupe(c,kj,s.toUpperCase(),"",L.filter(p=>p.s===s))).join("");
+  else if(k==="anime")html=Object.entries(U).map(([s,[c]])=>groupe(c,port(tete(s)),s.toUpperCase(),"",L.filter(p=>p.s===s))).join("");
   else html=`<div class="cartes" style="margin-top:18px">${L.map(p=>carte(p,n++,k)).join("")}</div>`;
   oeil?.disconnect();
   $("grid").innerHTML=L.length?html:`<p style="text-align:center;margin:40px 0">Aucun combattant trouvé.</p>`;
@@ -582,7 +666,7 @@ $("grid").addEventListener("click",e=>{const b=e.target.closest(".carte");if(b)v
 /* carrousel 3D */
 let angle=0,elan=.2,tire=null,bouge=0,rayon=200,devant=true;
 function ronde(){
-  const L=Object.keys(U).map(s=>P.filter(p=>p.s===s).sort(fort)[0]).sort(fort);
+  const L=Object.keys(U).map(s=>P[tete(s)]).sort(fort);
   rayon=Math.max(175,Math.round(72/Math.tan(Math.PI/Math.max(L.length,3))+22));
   $("ronde").innerHTML=L.map((p,i)=>carte(p,i,"").replace('style="',`style="transform:rotateY(${i*360/L.length}deg) translateZ(${rayon}px);`)).join("");
   $("ronde").querySelectorAll(".carte").forEach(c=>c.classList.add("ecran"));
@@ -617,7 +701,7 @@ function installe(){
   const{x,y,cx,cy}=duo();
   for(const[id,p,c]of[["cg",x,cx],["cd",y,cy]]){
     const el=$(id);el.style.setProperty("--c",c);el.classList.remove("gagne","perd","frappe","touche");
-    el.querySelector(".kj").textContent=KANJI[p.n];el.querySelector(".nom").textContent=p.n;el.querySelector(".pw").textContent=p.pw;el.querySelector(".pv i").style.width="100%";
+    el.querySelector(".kj").innerHTML=port(P.indexOf(p));el.querySelector(".nom").textContent=p.n;el.querySelector(".pw").textContent=p.pw;el.querySelector(".pv i").style.width="100%";
   }
   $("annonce").textContent="";
 }
@@ -665,7 +749,7 @@ function choisis(k,effet){
 function remplis(i){
   cur=i;const p=P[i];
   stoppe();majFav();$("histoire").textContent=INFOS[p.n][0];$("techniques").innerHTML=INFOS[p.n][1].split(";").map(x=>`<li>${x}</li>`).join("");$("enchaine").hidden=p.f.length<2;
-  $("fn").textContent=p.n;$("univers").textContent=p.s+" · "+p.ep;$("fp").textContent=p.p;$("kj").textContent=KANJI[p.n];
+  $("fn").textContent=p.n;$("univers").textContent=p.s+" · "+p.ep;$("fp").textContent=p.p;$("kj").innerHTML=port(i);
   $("geant").textContent=(p.n+" ✦ ").repeat(4);
   $("formes").innerHTML=p.f.map((f,k)=>`<button data-f="${k}" style="--f:${f.col}">${f.nom}</button>`).join("");
   $("radar").innerHTML=radar([[p.v,"var(--c)"]]);
@@ -753,7 +837,7 @@ function voir(i,f=null){formeVoulue=f;interne=true;const h="#perso-"+SLUGS[i];if
 function ouvre(i){
   if($("fiche").hidden)retour=i;
   $("fiche").hidden=false;document.body.style.overflow="hidden";$("fiche").scrollTop=0;
-  remplis(i);cancelAnimationFrame(raf);raf=requestAnimationFrame(dessine);$("ferme").focus({preventScroll:true});
+  remplis(i);priorite(j=>j===i);charge();cancelAnimationFrame(raf);raf=requestAnimationFrame(dessine);$("ferme").focus({preventScroll:true});
   if(formeVoulue!==null){choisis(formeVoulue,true);formeVoulue=null}
 }
 function cache(){
@@ -818,7 +902,7 @@ let modeTier="puissance",choix=null,sur=false;
 function tierlist(){
   const moi=modeTier==="moi",tierDe=p=>(moi&&mesTiers[p.n])||rang(p.pw)[0];
   const L=P.filter(p=>!serie||p.s===serie).sort(fort);
-  $("tiers").innerHTML=RANGS.map(r=>`<div class="tier" style="--r:${r[3]}"><b>${r[0]}</b><div>${L.filter(p=>tierDe(p)===r[0]).map(p=>{const i=P.indexOf(p);return`<button class="puce" data-i="${i}" style="--c:${U[p.s][0]}" aria-pressed="${i===choix}"><i>${KANJI[p.n]}</i><span>${p.n}</span></button>`}).join("")}</div></div>`).join("");
+  $("tiers").innerHTML=RANGS.map(r=>`<div class="tier" style="--r:${r[3]}"><b>${r[0]}</b><div>${L.filter(p=>tierDe(p)===r[0]).map(p=>{const i=P.indexOf(p);return`<button class="puce" data-i="${i}" style="--c:${U[p.s][0]}" aria-pressed="${i===choix}">${port(i)}<span>${p.n}</span></button>`}).join("")}</div></div>`).join("");
   $("mode-p").setAttribute("aria-pressed",!moi);$("mode-m").setAttribute("aria-pressed",moi);
   $("tier-aide").textContent=(serie?serie+" · ":"")+(moi?"Touche un personnage, puis choisis son rang. C'est gardé sur cet appareil.":"Classement officiel du site. Touche un personnage pour ouvrir sa fiche.");
   $("raz").hidden=!moi;sur=false;$("raz").textContent="Réinitialiser ma tier list";
@@ -833,9 +917,9 @@ $("raz").onclick=()=>{if(!sur){sur=true;$("raz").textContent="Touche encore pour
 
 /* galerie des transformations */
 function galerie(){
-  $("gal").innerHTML=Object.entries(U).filter(([s])=>!serie||s===serie).map(([s,[c,k]])=>{
+  $("gal").innerHTML=Object.entries(U).filter(([s])=>!serie||s===serie).map(([s,[c]])=>{
     const L=P.filter(p=>p.s===s&&p.f.length>1).sort(fort);
-    return L.length?`<h3 class="sous" style="color:${c}">${k} ${s}</h3>`+L.map(p=>`<div class="gal" style="--c:${c}"><b>${p.n}</b><small>${p.f.length} formes</small><div class="orbes">${p.f.map((f,j)=>`<button data-i="${P.indexOf(p)}" data-f="${j}" style="--f:${f.col}"><i aria-hidden="true">${KANJI[p.n]}</i>${f.nom}</button>`).join("")}</div></div>`).join(""):"";
+    return L.length?`<h3 class="sous" style="color:${c}">${s}</h3>`+L.map(p=>`<div class="gal" style="--c:${c}"><b>${p.n}</b><small>${p.f.length} formes</small><div class="orbes">${p.f.map((f,j)=>`<button data-i="${P.indexOf(p)}" data-f="${j}" style="--f:${f.col}">${port(P.indexOf(p))}${f.nom}</button>`).join("")}</div></div>`).join(""):"";
   }).join("")||`<p class="vide">Cet anime n'a pas encore de personnage à plusieurs formes.</p>`;
 }
 $("gal").onclick=e=>{const b=e.target.closest("button");if(b)voir(+b.dataset.i,+b.dataset.f)};
@@ -845,7 +929,7 @@ function formesDe(sel,p){sel.innerHTML="";p.f.forEach((f,k)=>sel.add(new Option(
 function comparer(){
   const lire=(c,f)=>{const p=P[$(c).value],fm=p.f[$(f).value]||p.f.at(-1),v=p.v.map((x,i)=>i<4?Math.max(1,Math.min(100,x+fm.e)):x);return{p,fm,v,pw:puissance(v)}};
   const x=lire("c1","f1"),y=lire("c2","f2"),cx=U[x.p.s][0],cy=U[y.p.s][0]===cx?"#ffffff":U[y.p.s][0];
-  for(const[id,z,c]of[["k1",x,cx],["k2",y,cy]]){const el=$(id);el.style.setProperty("--c",c);el.querySelector(".kj").textContent=KANJI[z.p.n];el.querySelector(".nom").textContent=z.p.n;el.querySelector(".pw").textContent=rang(z.pw)[0]+" · "+z.pw}
+  for(const[id,z,c]of[["k1",x,cx],["k2",y,cy]]){const el=$(id);el.style.setProperty("--c",c);el.querySelector(".kj").innerHTML=port(P.indexOf(z.p));el.querySelector(".nom").textContent=z.p.n;el.querySelector(".pw").textContent=rang(z.pw)[0]+" · "+z.pw}
   const ligne=(n,a,b)=>`<div class="ligne"><strong style="--w:${a>b?cx:"#a7a2c8"}">${a}</strong><span class="jauge"><i style="width:${a}%;--c:${cx}"></i></span><span>${n}</span><span class="jauge"><i style="width:${b}%;--c:${cy}"></i></span><strong style="--w:${b>a?cy:"#a7a2c8"}">${b}</strong></div>`;
   const d=x.pw-y.pw;
   $("res").innerHTML=radar([[x.v,cx],[y.v,cy]])+ligne("PUISSANCE",x.pw,y.pw)+STATS.map((n,i)=>ligne(n,x.v[i],y.v[i])).join("")+`<p class="note" style="text-align:center">${d?`Avantage <strong>${(d>0?x:y).p.n}</strong> : ${Math.abs(d)} point${Math.abs(d)>1?"s":""} de puissance d'écart.`:"Égalité de puissance."}</p>`;
@@ -863,7 +947,7 @@ function pageFavoris(){
 $("favs").onclick=e=>{const b=e.target.closest(".carte");if(b)voir(+b.dataset.i)};
 
 /* quiz */
-const MODES={pouvoir:"Son pouvoir",description:"Sa description",techniques:"Ses techniques",kanji:"Kanji mystère"};
+const MODES={pouvoir:"Son pouvoir",description:"Sa description",techniques:"Ses techniques",image:"Image floutée"};
 let jeu=null;
 const melange=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const motsDe=n=>[n,...n.split(/[\s.]+/).filter(w=>w.length>2&&!["Son","All","Big","futur"].includes(w))];
@@ -874,8 +958,8 @@ function accueilQuiz(){
 }
 function question(){
   const i=jeu.liste[jeu.n],p=P[i],[histoire,tech]=INFOS[p.n];
-  const texte={pouvoir:p.p,description:histoire,techniques:tech.split(";").join(" · "),kanji:p.f.map(f=>f.nom).join(" · ")}[jeu.mode];
-  const indice=(jeu.mode==="kanji"?`<span class="mystere">${KANJI[p.n]}</span><strong>${p.s}</strong><br>Formes : `:"")+masque(texte,p.n);
+  const texte={pouvoir:p.p,description:histoire,techniques:tech.split(";").join(" · "),image:""}[jeu.mode];
+  const indice=jeu.mode==="image"?`<span class="mystere">${port(i)}</span><strong>${p.s}</strong>`:masque(texte,p.n);
   const libre=j=>j!==i&&!motsDe(P[j].n).some(w=>texte.includes(w));
   const tous=P.map((_,j)=>j).filter(libre),proches=melange(tous.filter(j=>P[j].s===p.s));
   const choixQ=melange([i,...new Set([...proches,...melange(tous)])].slice(0,4));
@@ -884,12 +968,16 @@ function question(){
 }
 $("quiz").onclick=e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.m){jeu={mode:b.dataset.m,liste:melange(P.map((_,i)=>i)).slice(0,10),n:0,score:0};question()}
+  if(b.dataset.m){
+    const dispo=P.map((_,i)=>i).filter(i=>b.dataset.m!=="image"||IMG[P[i].n]);
+    if(dispo.length<10){b.textContent="Images en cours de chargement… réessaie bientôt";return}
+    jeu={mode:b.dataset.m,liste:melange(dispo).slice(0,10),n:0,score:0};question()}
   else if(b.dataset.r!==undefined){
     if(jeu.repondu)return;jeu.repondu=true;
     const ok=+b.dataset.r===jeu.bonne;if(ok)jeu.score++;
     $("quiz").querySelectorAll("[data-r]").forEach(x=>{if(+x.dataset.r===jeu.bonne){x.classList.add("bon");x.textContent+=" ✓"}else if(x===b){x.classList.add("faux");x.textContent+=" ✗"}});
-    $("apres").innerHTML=`<button class="quiz-btn" id="suivante">${jeu.n<9?"Question suivante":"Voir mon score"}</button><button class="quiz-btn" id="sa-fiche">Voir la fiche</button>`;
+    $("quiz").querySelector(".mystere")?.classList.add("net");
+    $("apres").innerHTML=`${jeu.mode==="image"?"":`<span class="mystere net">${port(jeu.bonne)}</span>`}<button class="quiz-btn" id="suivante">${jeu.n<9?"Question suivante":"Voir mon score"}</button><button class="quiz-btn" id="sa-fiche">Voir la fiche</button>`;
   }else if(b.id==="suivante"){
     if(++jeu.n<10)return question();
     const rec=lis("ad-record",{});if(!(rec[jeu.mode]>=jeu.score)){rec[jeu.mode]=jeu.score;ecris("ad-record",rec)}
@@ -939,7 +1027,7 @@ addEventListener("hashchange",()=>{menu(false);route()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("menu").classList.contains("ouvert")){menu(false);$("burger").focus()}});
 $("burger").onclick=()=>menu(true);$("x").onclick=$("voile").onclick=()=>menu(false);
 $("pages").onclick=e=>{const b=e.target.closest("button");if(b)va(b.dataset.vue)};
-$("animes").onclick=e=>{const b=e.target.closest("button");if(!b)return;serie=b.dataset.s;$("q").value="";choix=null;menuAnimes();grille();va(["tierlist","galerie"].includes(vue)?vue:"persos")};
+$("animes").onclick=e=>{const b=e.target.closest("button");if(!b)return;serie=b.dataset.s;priorite(j=>P[j].s===serie);$("q").value="";choix=null;menuAnimes();grille();va(["tierlist","galerie"].includes(vue)?vue:"persos")};
 $("regles").innerHTML=RANGS.map((r,i)=>`<div class="regle" style="--r:${r[3]}"><b>${r[0]}</b><span>${r[2]}</span><small>${i===0?r[1]+" et plus":i===RANGS.length-1?"moins de "+RANGS[i-1][1]:r[1]+" à "+(RANGS[i-1][1]-1)}</small></div>`).join("");
 
 /* démarrage */
@@ -951,8 +1039,8 @@ function start(d){
   formesDe($("f1"),P[$("c1").value]);formesDe($("f2"),P[$("c2").value]);
   $("q").oninput=grille;$("tri").onchange=()=>{grille();va("persos")};$("a").onchange=duel;$("b").onchange=duel;
   $("compte").textContent=P.length+" combattants · "+Object.keys(U).length+" animes";
-  const noms=Object.entries(U).map(([s,[,k]])=>`<i>${k}</i>${s.toUpperCase()}`).join("");$("defile").innerHTML=noms+noms;
-  menuAnimes();grille();ronde();duel();comparer();accueilQuiz();pageStats();route();fond();manege();
+  const noms=Object.keys(U).map(s=>`<i>✦</i>${s.toUpperCase()}`).join("");$("defile").innerHTML=noms+noms;
+  menuAnimes();grille();ronde();duel();comparer();accueilQuiz();pageStats();route();fond();manege();lanceImages();
 }
 $("intro").onclick=()=>$("intro").remove();
 $("intro").addEventListener("animationend",e=>{if(e.animationName==="sortie")$("intro").remove()});
